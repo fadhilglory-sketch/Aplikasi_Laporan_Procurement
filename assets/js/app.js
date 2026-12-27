@@ -7,27 +7,48 @@ const PROCUREMENT_API_URL = "https://procurement-api.fadhil-glory.workers.dev";
 
 async function procurementApi(action, payload = {}) {
   if (!PROCUREMENT_API_URL || PROCUREMENT_API_URL.includes("ISI_URL_")) {
-    throw new Error("URL API belum diatur. Isi PROCUREMENT_API_URL di assets/js/app.js.");
+    throw new Error("URL API belum diatur.");
+  }
+
+  const requestBody = {
+    ...payload,
+    action: action
+  };
+
+  if (action !== "login") {
+    requestBody.token = getProcurementApiToken();
   }
 
   const response = await fetch(PROCUREMENT_API_URL, {
     method: "POST",
-    headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    body: JSON.stringify({ action, ...payload })
+    headers: {
+      "Content-Type": "text/plain;charset=UTF-8"
+    },
+    body: JSON.stringify(requestBody)
   });
 
   let result;
+
   try {
     result = await response.json();
   } catch (error) {
-    throw new Error("Respons API tidak dapat dibaca. Periksa URL Worker dan deployment Apps Script.");
+    throw new Error("Respons API tidak dapat dibaca.");
   }
 
-  if (!response.ok || !result || result.success !== true) {
-    throw new Error((result && result.message) || `Permintaan API gagal (${response.status}).`);
+  if (
+    !response.ok ||
+    !result ||
+    (!Array.isArray(result) && result.success !== true)
+  ) {
+    throw new Error(
+      (result && result.message) ||
+      `Permintaan API gagal (${response.status}).`
+    );
   }
 
-  return Object.prototype.hasOwnProperty.call(result, "data") ? result.data : result;
+  return Object.prototype.hasOwnProperty.call(result, "data")
+    ? result.data
+    : result;
 }
 
 function getProcurementApiToken() {
