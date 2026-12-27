@@ -1,9 +1,11 @@
 /* ================================================================
    KONEKSI FRONTEND -> API BACKEND
-   Isi PROCUREMENT_API_URL dengan URL Cloudflare Worker setelah deploy.
-   Jangan simpan API key/secret di file frontend GitHub.
+   API Key/secret TIDAK disimpan di frontend.
+   Cloudflare Worker meneruskan API Key ke Google Apps Script.
    ================================================================ */
-const PROCUREMENT_API_URL = "https://procurement-api.fadhil-glory.workers.dev";
+
+const PROCUREMENT_API_URL =
+  "https://procurement-api.fadhil-glory.workers.dev";
 
 async function procurementApi(action, payload = {}) {
   if (!PROCUREMENT_API_URL || PROCUREMENT_API_URL.includes("ISI_URL_")) {
@@ -15,34 +17,55 @@ async function procurementApi(action, payload = {}) {
     action: action
   };
 
+  // Token sesi otomatis dikirim untuk seluruh proses selain login.
   if (action !== "login") {
     requestBody.token = getProcurementApiToken();
   }
 
-  const response = await fetch(PROCUREMENT_API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "text/plain;charset=UTF-8"
-    },
-    body: JSON.stringify(requestBody)
-  });
+  let response;
+  try {
+    response = await fetch(PROCUREMENT_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=UTF-8"
+      },
+      body: JSON.stringify(requestBody)
+    });
+  } catch (error) {
+    throw new Error(
+      "Tidak dapat terhubung ke server API. Periksa koneksi internet dan Cloudflare Worker."
+    );
+  }
 
   let result;
-
   try {
     result = await response.json();
   } catch (error) {
-    throw new Error("Respons API tidak dapat dibaca.");
+    throw new Error("Respons API tidak dapat dibaca sebagai JSON.");
   }
 
-  if (
-    !response.ok ||
-    !result ||
-    (!Array.isArray(result) && result.success !== true)
-  ) {
+  if (!response.ok || result === null || result === undefined) {
     throw new Error(
       (result && result.message) ||
       `Permintaan API gagal (${response.status}).`
+    );
+  }
+
+  // Apps Script mengirim data getData sebagai array langsung.
+  if (action === "getData" && Array.isArray(result)) {
+    return result;
+  }
+
+  // Login gagal harus dikembalikan ke handleLogin agar pesan
+  // "password tidak valid" tampil, bukan dianggap error server.
+  if (action === "login" && result && result.success !== true) {
+    return result;
+  }
+
+  // Semua action lain wajib mengembalikan success: true.
+  if (!result || result.success !== true) {
+    throw new Error(
+      (result && result.message) || "Permintaan API gagal."
     );
   }
 
@@ -55,6 +78,9 @@ function getProcurementApiToken() {
   return sessionStorage.getItem("procurement_api_token") || "";
 }
 
+/* ================================================================
+   AKHIR KONEKSI FRONTEND -> API BACKEND
+   ================================================================ */
 
 /* ===================== JAVASCRIPT ASLI APLIKASI ===================== */
 
@@ -3388,8 +3414,14 @@ function getProcurementApiToken() {
       const cfg = getAppSettings();
       if (cfg.confirmLogout && !confirm("Yakin ingin keluar dari aplikasi?")) return;
 
-      // Hapus sesi login.
-      if (getProcurementApiToken()) procurementApi("logout", { token: getProcurementApiToken() }).catch(function(err) { console.warn("Logout API:", err); });
+      // Cabut token di backend, lalu hapus sesi lokal.
+      const activeToken = getProcurementApiToken();
+      if (activeToken) {
+        procurementApi("logout", { token: activeToken }).catch(function(err) {
+          console.warn("Logout API:", err);
+        });
+      }
+
       sessionStorage.removeItem("procurement_authenticated");
       sessionStorage.removeItem("procurement_api_token");
       sessionStorage.removeItem("procurement_username");
@@ -3463,7 +3495,25 @@ function getProcurementApiToken() {
         })
         .catch(function(err) {
           console.error("Gagal memuat data procurement:", err);
-          alert("Gagal memuat data: " + (err && err.message ? err.message : err));
+
+          const message = err && err.message
+            ? err.message
+            : "Terjadi kesalahan yang tidak diketahui.";
+
+          // Jika token sudah kedaluwarsa/tidak valid, keluarkan sesi lokal.
+          if (/sesi login berakhir|token.*tidak valid/i.test(message)) {
+            sessionStorage.removeItem("procurement_authenticated");
+            sessionStorage.removeItem("procurement_api_token");
+            sessionStorage.removeItem("procurement_username");
+
+            const loginOverlay = document.getElementById("loginOverlay");
+            if (loginOverlay) loginOverlay.classList.remove("hidden");
+
+            alert("Sesi login telah berakhir. Silakan login kembali.");
+            return;
+          }
+
+          alert("Gagal memuat data: " + message);
         });
     }
 
