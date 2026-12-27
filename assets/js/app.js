@@ -3,7 +3,7 @@
    Isi PROCUREMENT_API_URL dengan URL Cloudflare Worker setelah deploy.
    Jangan simpan API key/secret di file frontend GitHub.
    ================================================================ */
-const PROCUREMENT_API_URL = ""https://procurement-api.fadhil-glory.workers.dev";
+const PROCUREMENT_API_URL = "https://procurement-api.fadhil-glory.workers.dev";
 
 async function procurementApi(action, payload = {}) {
   if (!PROCUREMENT_API_URL || PROCUREMENT_API_URL.includes("ISI_URL_")) {
