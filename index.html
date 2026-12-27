@@ -1,13 +1,2302 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi Laporan Procurement</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Laporan Procurement - Direktorat Pendidikan</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- ExcelJS - Export Excel dengan Table & Styling -->
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  
+  <!-- Google Fonts (Plus Jakarta Sans) -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+              dark: '#0f172a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+  
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
 </head>
-<body>
+<body class="font-sans antialiased pb-12">
 
-    <h1>Aplikasi Laporan Procurement</h1>
+  <!-- ================= OVERLAY LOGIN ELEGANT FUTURISTIC PROCUREMENT ================= -->
+  <div id="loginOverlay" class="login-screen">
 
+    <!-- Background kota futuristik -->
+    <div class="login-city" aria-hidden="true">
+      <div class="login-flying-line one"></div>
+      <div class="login-flying-line two"></div>
+      <div class="login-flying-line three"></div>
+      <div class="login-building b1"></div><div class="login-building b2"></div><div class="login-building b3"></div>
+      <div class="login-building b4"></div><div class="login-building b5"></div><div class="login-building b6"></div>
+      <div class="login-building b7"></div><div class="login-building b8"></div><div class="login-building b9"></div>
+      <div class="login-building b10"></div><div class="login-building b11"></div><div class="login-building b12"></div>
+      <div class="login-building b13"></div><div class="login-building b14"></div>
+      <div class="login-antenna"></div><div class="login-horizon"></div>
+    </div>
+
+    <!-- Hero kiri: sengaja tanpa logo/nama aplikasi/subjudul/tagline -->
+    <section class="login-hero">
+      <div class="login-hero-line"></div> 
+      <h1 class="hero-title">
+    <span>Transformasi</span>
+    <strong>Tata Kelola</strong>
+    <em>yang Lebih Baik</em>
+</h1>
+
+      <div class="login-values" aria-label="Nilai utama procurement">
+        <span class="login-value"><i class="fa-solid fa-eye"></i><span>Transparan</span></span>
+        <span class="login-value"><i class="fa-solid fa-bolt"></i><span>Efisien</span></span>
+        <span class="login-value"><i class="fa-solid fa-shield-halved"></i><span>Akuntabel</span></span>
+      </div>
+    </section>
+
+    <!-- Form login: ID dan fungsi dipertahankan agar backend tetap kompatibel -->
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo-wrap">
+          <div class="login-logo"><i class="fa-solid fa-shield-halved"></i></div>
+        </div>
+        <h2>Aplikasi Procurement</h2>
+        <p>Direktorat Pendidikan &amp; Unit Pendidikan</p>
+      </div>
+
+      <div class="login-card-tagline">Secure Procurement Access</div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="login-form">
+        <div class="login-field">
+          <label for="inputUsername">Username</label>
+          <div class="login-input-wrap">
+            <input type="text" id="inputUsername" class="login-input" placeholder="Masukkan username..." autocomplete="username" required />
+            <i class="fa-solid fa-user login-input-icon"></i>
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="inputPassword">Password</label>
+          <div class="login-input-wrap">
+            <input type="password" id="inputPassword" class="login-input" placeholder="Masukkan password..." autocomplete="current-password" required />
+            <i class="fa-solid fa-lock login-input-icon"></i>
+            <button type="button" id="togglePassword" class="password-toggle" aria-label="Tampilkan password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error hidden"></div>
+
+        <button type="submit" id="btnLogin" class="login-button">
+          <span class="login-button-shine"></span>
+          <span class="login-button-content"><span>Masuk Sistem</span><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      </form>
+
+      <div class="login-security">
+        <i class="fa-solid fa-lock"></i>
+        <span>Akses terlindungi • Sistem Informasi Procurement</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP NAVBAR ================= -->
+  <header class="sticky top-0 z-40 app-main-premium">
+    <div class="app-header-inner">
+
+      <div class="premium-brand">
+        <div class="premium-logo premium-logo-futuristic" aria-label="Logo Laporan Procurement">
+          <span class="premium-logo-orbit" aria-hidden="true"></span>
+          <span class="premium-logo-grid" aria-hidden="true"></span>
+          <svg class="premium-logo-svg" viewBox="0 0 64 64" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="procLogoStroke" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00e6b8"/>
+                <stop offset="0.52" stop-color="#26C9E8"/>
+                <stop offset="1" stop-color="#7B61FF"/>
+              </linearGradient>
+              <linearGradient id="procLogoFill" x1="12" y1="54" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00e6b8" stop-opacity=".18"/>
+                <stop offset="1" stop-color="#26C9E8" stop-opacity=".05"/>
+              </linearGradient>
+              <filter id="procLogoGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="1.7" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M32 6 53 18v28L32 58 11 46V18L32 6Z" fill="url(#procLogoFill)" stroke="url(#procLogoStroke)" stroke-width="2" filter="url(#procLogoGlow)"/>
+            <path d="M19 40V29M19 40h27" fill="none" stroke="#8eeeff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+            <path d="M19 35 27 27l6 5 12-13" fill="none" stroke="url(#procLogoStroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#procLogoGlow)"/>
+            <path d="m42 19 3-1-1 4" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="35" r="2.2" fill="#00e6b8"/>
+            <circle cx="27" cy="27" r="2.2" fill="#26C9E8"/>
+            <circle cx="33" cy="32" r="2.2" fill="#26C9E8"/>
+            <circle cx="45" cy="19" r="2.4" fill="#7B61FF"/>
+          </svg>
+          <span class="premium-logo-scan" aria-hidden="true"></span>
+        </div>
+        <div class="premium-brand-copy">
+          <div class="premium-title-row">
+            <div class="premium-title">LAPORAN PROCUREMENT</div>
+            <span class="premium-badge">Executive System</span>
+          </div>
+          <div class="premium-subtitle">DIREKTORAT PENDIDIKAN &amp; UNIT PENDIDIKAN</div>
+        </div>
+      </div>
+
+      <div class="premium-right">
+
+        <div class="premium-user" aria-label="Informasi pengguna">
+          <button type="button" class="premium-avatar" id="headerAvatarButton" onclick="openProfileEditor()" title="Klik untuk mengganti foto profil" aria-label="Ganti foto profil">
+            <img id="headerAvatarImage" alt="Foto profil">
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <div>
+            <div id="headerUsername" class="premium-user-name">Alfin Dimas</div>
+            <div class="premium-user-role-wrap">
+              <div id="headerUserRole" class="premium-user-role" title="Klik untuk mengubah jabatan" onclick="openProfileEditor()">Staff Procurement</div>
+              <button type="button" class="premium-role-edit" onclick="openProfileEditor()" title="Ubah jabatan" aria-label="Ubah jabatan">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+            </div>
+          </div>
+          <input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleProfilePhoto(event)">
+        </div>
+
+        <div class="premium-divider"></div>
+
+        <div class="premium-datetime" aria-label="Tanggal dan waktu">
+          <div class="premium-calendar">
+            <i class="fa-regular fa-calendar-days"></i>
+          </div>
+          <div>
+            <div id="headerDate" class="premium-date">20 September 2025</div>
+            <div id="headerTime" class="premium-time">14:32 WIB</div>
+          </div>
+        </div>
+
+        <!-- Tombol yang sudah ada tetap satu kali, hanya dibuat lebih compact -->
+        <div class="premium-actions flex items-center gap-3 w-full md:w-auto justify-end">
+          <button onclick="openModalForm()" class="premium-primary px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-md transition flex items-center gap-2" title="Tambah pengadaan">
+            <i class="fa-solid fa-plus"></i>
+            <span>Pengadaan</span>
+          </button>
+
+          <button onclick="printDashboardA4()" class="premium-secondary px-4 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold rounded-xl shadow-md border border-cyan-500/30 transition flex items-center gap-2" title="Cetak Dashboard A4 Landscape">
+            <i class="fa-solid fa-print"></i>
+            <span>Cetak</span>
+          </button>
+
+          <button onclick="exportToExcel()" class="premium-export px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-md transition flex items-center gap-2" title="Export data ke Excel">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Export Excel</span>
+          </button>
+
+          <button onclick="loadAllData()" class="premium-secondary premium-refresh px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 transition" title="Refresh Data">
+            <i class="fa-solid fa-rotate text-sm"></i>
+          </button>
+
+          <button onclick="logout()" class="premium-logout px-3 py-2 bg-red-950/40 hover:bg-red-900/60 text-red-300 text-xs font-semibold rounded-xl border border-red-800/40 transition flex items-center gap-1.5" title="Keluar">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENT CONTAINER ================= -->
+  <div class="app-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+      <!-- TOGGLE SIDEBAR -->
+      <button
+        type="button"
+        id="sidebarToggle"
+        class="sidebar-toggle"
+        onclick="toggleSidebar()"
+        title="Tutup Sidebar"
+        aria-label="Tutup atau buka sidebar">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="sidebar-brand">
+        <div class="sidebar-title">Procurement Center</div>
+      </div>
+
+      <div class="sidebar-section-title">Monitoring</div>
+      <div class="sidebar-menu active" data-page="dashboard" data-tooltip="Dashboard" onclick="showPage('dashboard')">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="sidebar-menu" data-page="dashboardYayasan" data-tooltip="Dashboard Yayasan" onclick="showPage('dashboardYayasan')">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>Dashboard Yayasan</span>
+      </div>
+
+      <div class="sidebar-section-title">Operasional</div>
+      <div class="sidebar-menu" data-page="pengadaan" data-tooltip="Pengadaan" onclick="showPage('pengadaan')">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Pengadaan</span>
+      </div>
+
+      <div class="sidebar-menu" data-page="data" data-tooltip="Data Procurement" onclick="showPage('data')">
+        <i class="fa-solid fa-table"></i>
+        <span>Data Procurement</span>
+      </div>
+
+      <div class="sidebar-section-title">Pelaporan</div>
+      <div class="sidebar-menu" data-page="laporan" data-tooltip="Laporan" onclick="showPage('laporan')">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Laporan</span>
+      </div>
+
+      <div class="sidebar-menu sidebar-menu-annual" data-page="laporanTahunan" data-tooltip="Perbandingan Pengadaan Tahunan" onclick="showPage('laporanTahunan')">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Perbandingan Pengadaan Tahunan</span>
+      </div>
+
+      <div class="sidebar-section-title">Sistem</div>
+      <div class="sidebar-menu" data-page="pengaturan" data-tooltip="Pengaturan" onclick="showPage('pengaturan')">
+        <i class="fa-solid fa-gear"></i>
+        <span>Pengaturan</span>
+      </div>
+    </aside>
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <div class="page-content">
+
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6 dashboard-main-wide">
+
+        <!-- ================= DASHBOARD PAGE ================= -->
+        <section id="dashboard" class="page-section active dashboard-screen">
+
+  <!-- FILTER -->
+  <div class="dash-filter screenshot-card">
+    <div class="dash-filter-label">
+      <i class="fa-solid fa-filter"></i>
+      <b>FILTER DATA:</b>
+    </div>
+
+    <select id="filterBidang" onchange="applyDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Bidang --</option>
+      <option value="PENDIDIKAN">PENDIDIKAN</option>
+      <option value="SEKRETARIAT PENDIDIKAN">SEKRETARIAT PENDIDIKAN</option>
+      <option value="BIDANG PENGEMBANGAN PENDIDIKAN">BIDANG PENGEMBANGAN PENDIDIKAN</option>
+      <option value="KEUANGAN PENDIDIKAN">KEUANGAN PENDIDIKAN</option>
+    </select>
+
+    <select id="filterBagian" onchange="applyDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Bagian --</option>
+    </select>
+
+    <select id="filterStatusPekerjaan" onchange="applyDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Status Pekerjaan --</option>
+      <option value="DONE">DONE</option>
+      <option value="PROGRES">PROGRES</option>
+      <option value="PROSES PENCAIRAN HARGA">PROSES PENCAIRAN HARGA</option>
+      <option value="PENDING">PENDING</option>
+      <option value="SELESAI">SELESAI</option>
+    </select>
+
+    <select id="filterStatusPencairan" onchange="applyDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Status Pencairan --</option>
+      <option value="CAIR TAGIHAN">CAIR TAGIHAN</option>
+      <option value="PROSES">PROSES</option>
+    </select>
+
+    <select id="filterPeriodeThn" onchange="applyDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Periode Thn --</option>
+      <option value="2024/2025">2024/2025</option>
+      <option value="2025/2026">2025/2026</option>
+      <option value="2026/2027">2026/2027</option>
+      <option value="2027/2028">2027/2028</option>
+    </select>
+
+    <select id="filterKeterangan" onchange="applyDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Keterangan --</option>
+    </select>
+
+    <button onclick="resetDashboardFilters()" class="dash-reset">
+      <i class="fa-solid fa-rotate"></i> Reset Filter
+    </button>
+
+    <button type="button" onclick="printDashboardReport('dashboard')" class="dashboard-print-btn" title="Cetak Dashboard Utama dalam A4 Landscape">
+      <i class="fa-solid fa-print"></i><span>PRINT DASHBOARD</span>
+    </button>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="dash-kpi-row command-kpi-row">
+    <div class="dash-kpi cyan kpi-featured">
+      <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
+      <div class="kpi-body">
+        <span>TOTAL NOMINAL ANGGARAN</span>
+        <strong id="kpiAnggaran">Rp 0</strong>
+      </div>
+      <div class="kpi-right"><i class="fa-solid fa-wallet"></i></div>
+      <div class="kpi-yoy" id="kpiYoYAnggaran" aria-label="Perbandingan tahun sebelumnya"></div>
+    </div>
+
+    <div class="dash-kpi orange kpi-featured">
+      <div class="kpi-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+      <div class="kpi-body">
+        <span>TOTAL NOMINAL DIAJUKAN</span>
+        <strong id="kpiDiajukan">Rp 0</strong>
+      </div>
+      <div class="kpi-right"><i class="fa-solid fa-file-invoice"></i></div>
+      <div class="kpi-yoy" id="kpiYoYDiajukan" aria-label="Perbandingan tahun sebelumnya"></div>
+    </div>
+
+    <div class="dash-kpi green kpi-featured">
+      <div class="kpi-icon"><i class="fa-solid fa-people-group"></i></div>
+      <div class="kpi-body">
+        <span>TOTAL REALISASI</span>
+        <strong id="kpiRealisasi">Rp 0</strong>
+      </div>
+      <div class="kpi-right"><i class="fa-solid fa-money-bill-transfer"></i></div>
+      <div class="kpi-yoy" id="kpiYoYRealisasi" aria-label="Perbandingan tahun sebelumnya"></div>
+    </div>
+
+    <div class="dash-kpi magenta">
+      <div class="kpi-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+      <div class="kpi-body">
+        <span>TOTAL EFISIENSI (SISA ANGGARAN)</span>
+        <strong id="kpiEfisiensi">Rp 0</strong>
+      </div>
+      <div class="kpi-right"><i class="fa-solid fa-gear"></i></div>
+      <div class="kpi-yoy" id="kpiYoYEfisiensi" aria-label="Perbandingan tahun sebelumnya"></div>
+    </div>
+
+    <div class="dash-kpi teal">
+      <div class="kpi-icon"><i class="fa-solid fa-user-group"></i></div>
+      <div class="kpi-body">
+        <span>TOTAL REALISASI (%)</span>
+        <strong id="kpiPersenRealisasi">0%</strong>
+      </div>
+      <div class="kpi-right"><i class="fa-solid fa-clock"></i></div>
+      <div class="kpi-yoy" id="kpiYoYPersen" aria-label="Perbandingan tahun sebelumnya"></div>
+    </div>
+  </div>
+
+  <!-- CHART ROW 1 -->
+  <div class="dash-grid-4">
+    <!-- STATUS PEKERJAAN -->
+    <div class="dash-card status-modern-card command-panel panel-work">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-list-check"></i>
+        <span>STATUS PEKERJAAN</span>
+        <span class="chart-total-badge" id="statusWorkTotalBadge">TOTAL 0</span>
+      </div>
+      <div class="dash-chart chart-pie status-work-chart">
+        <canvas id="chartStatusPekerjaan"></canvas>
+      </div>
+      <div class="status-summary-grid" id="statusWorkSummary"></div>
+    </div>
+
+    <!-- STATUS PENCAIRAN KEUANGAN -->
+    <div class="dash-card status-modern-card command-panel panel-payment">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-money-bill-transfer"></i>
+        <span>STATUS PENCAIRAN KEUANGAN</span>
+        <span class="chart-total-badge" id="statusPaymentTotalBadge">TOTAL 0</span>
+      </div>
+      <div class="dash-chart chart-pie status-work-chart">
+        <canvas id="chartStatusPencairan"></canvas>
+      </div>
+      <div class="status-summary-grid payment-summary-grid" id="statusPaymentSummary"></div>
+    </div>
+
+    <!-- STATUS DATABASE -->
+    <div class="dash-card status-modern-card command-panel panel-database">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-database"></i>
+        <span>STATUS DATABASE</span>
+      </div>
+      <div class="dash-chart chart-pie database-status-chart">
+        <canvas id="chartStatusDatabase"></canvas>
+      </div>
+      <div class="database-summary" id="databaseSummary"></div>
+    </div>
+
+    <!-- TOP 10 VENDOR -->
+    <div class="dash-card command-panel panel-vendor">
+      <div class="dash-card-title"><i class="fa-solid fa-user"></i><span>TOP 5 VENDOR (REALISASI)</span></div>
+      <div class="dash-chart chart-vendor" style="position:relative"><div id="chartTopVendor" class="vendor-segment-chart" aria-label="Top 5 Vendor Realisasi"></div></div>
+    </div>
+  </div>
+
+
+  <!-- BARIS BAWAH: 2 PANEL ANALITIK -->
+  <div class="dash-grid-bottom requested-bottom-row">
+
+    <!-- 1. REALISASI PER BAGIAN -->
+    <div class="dash-card command-panel panel-bagian">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-users"></i>
+        <span>REALISASI PER BAGIAN (ANGGARAN VS REALISASI)</span>
+      </div>
+      <div class="dash-chart chart-bottom"><canvas id="chartRealisasiBagian"></canvas></div>
+    </div>
+
+    <!-- 2. RINGKASAN PER BIDANG UTAMA — MODEL REFERENSI -->
+    <div class="dash-card command-panel panel-bidang bidang-summary-panel">
+      <div class="bidang-summary-head">
+        <div class="dash-card-title bidang-summary-title">
+          <i class="fa-solid fa-network-wired"></i>
+          <span>RINGKASAN PER BIDANG UTAMA</span>
+        </div>
+      </div>
+      <div id="bidangSummaryList" class="bidang-summary-list" aria-label="Ringkasan pengadaan per bidang utama">
+        <div class="bidang-summary-empty">Memuat ringkasan bidang...</div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================================================
+       PENGADAAN TERBARU + TREN BY MONTH & YEAR
+       Peta sebaran dihapus sesuai permintaan user.
+  ========================================================== -->
+  <div class="dashboard-latest-trend-row dashboard-latest-trend-stack">
+    <!-- TREN BY MONTH & YEAR: BLOK LEBAR PERTAMA -->
+    <div class="dash-card trend-full-card">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-chart-line"></i>
+        <div class="trend-title-wrap"><span>TREN BY MONTH &amp; YEAR</span></div>
+        <div class="trend-chart-filter"><label for="trendDashboardYearFilter">Tahun</label><select id="trendDashboardYearFilter" onchange="renderChartRealisasiBulanan()"><option value="">Semua Tahun</option></select></div>
+      </div>
+      <div class="trend-full-chart"><canvas id="chartRealisasiBulanan"></canvas></div>
+    </div>
+
+    <!-- PENGADAAN TERBARU: BLOK LEBAR KEDUA, DI BAWAH TREND -->
+    <div class="dash-card latest-procurement-card">
+      <div class="procurement-panel-head latest-head">
+        <div class="procurement-panel-title">
+          <span class="procurement-panel-icon"><i class="fa-solid fa-table-list"></i></span>
+          <div>
+            <strong>PENGADAAN TERBARU — MONITORING PROGRES & PENCAIRAN</strong>
+            <small id="dashboardLatestProcurementNote">Menampilkan pekerjaan PROGRES/PROSES atau transaksi dengan pencairan masih PROSES</small>
+          </div>
+        </div>
+        <button class="dash-view-all latest-view-all" onclick="showPage('data')">Lihat Semua <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="latest-procurement-wrap">
+        <table class="latest-procurement-table">
+          <thead><tr>
+            <th>ID</th><th>TGL PPA</th><th>BIDANG</th><th>SUB BAGIAN</th>
+            <th>RENCANA ANGGARAN KERJA</th><th>NOMINAL ANGGARAN</th><th>REALISASI</th>
+            <th>STATUS PEKERJAAN</th><th>STATUS PENCAIRAN</th>
+          </tr></thead>
+          <tbody id="dashboardLatestProcurement"><tr><td colspan="9" class="latest-empty">Memuat data...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden compatibility canvases used by legacy chart code -->
+  <div class="dashboard-legacy-hidden" aria-hidden="true">
+    <canvas id="chartPendidikanDirektorat" width="1" height="1"></canvas>
+  </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD YAYASAN PAGE ================= -->
+<section id="dashboardYayasan" class="page-section dashboard-screen dashboard-yayasan-screen">
+
+  <div class="dash-filter screenshot-card yayasan-filter-card">
+    <div class="dash-filter-label">
+      <i class="fa-solid fa-filter"></i>
+      <b>FILTER DATA YAYASAN:</b>
+    </div>
+
+    <select id="yayasanFilterBidang" onchange="applyYayasanDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Bidang --</option>
+    </select>
+
+    <select id="yayasanFilterBagian" onchange="applyYayasanDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Bagian --</option>
+    </select>
+
+    <select id="yayasanFilterStatusPekerjaan" onchange="applyYayasanDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Status Pekerjaan --</option>
+      <option value="DONE">DONE</option>
+      <option value="PROGRES">PROGRES</option>
+      <option value="PROSES PENCAIRAN HARGA">PROSES PENCAIRAN HARGA</option>
+      <option value="PENDING">PENDING</option>
+      <option value="SELESAI">SELESAI</option>
+    </select>
+
+    <select id="yayasanFilterStatusPencairan" onchange="applyYayasanDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Status Pencairan --</option>
+      <option value="CAIR TAGIHAN">CAIR TAGIHAN</option>
+      <option value="PROSES">PROSES</option>
+    </select>
+
+    <select id="yayasanFilterPeriode" onchange="applyYayasanDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Tahun --</option>
+    </select>
+
+    <select id="yayasanFilterKeterangan" onchange="applyYayasanDashboardFilters()" class="dash-select">
+      <option value="">-- Semua Keterangan --</option>
+    </select>
+
+    <button onclick="resetYayasanDashboardFilters()" class="dash-reset">
+      <i class="fa-solid fa-rotate"></i> Reset Filter
+    </button>
+
+    <button type="button" onclick="printDashboardReport('dashboardYayasan')" class="dashboard-print-btn" title="Cetak Dashboard Yayasan dalam A4 Landscape">
+      <i class="fa-solid fa-print"></i><span>PRINT DASHBOARD</span>
+    </button>
+  </div>
+<div class="dash-kpi-row command-kpi-row">
+    <div class="dash-kpi cyan kpi-featured">
+      <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
+      <div class="kpi-body"><span>TOTAL NOMINAL ANGGARAN</span><strong id="yayasanKpiAnggaran">Rp 0</strong></div>
+      <div class="kpi-right"><i class="fa-solid fa-wallet"></i></div>
+      <div class="kpi-yoy" id="yayasanKpiYoYAnggaran"></div>
+    </div>
+
+    <div class="dash-kpi orange kpi-featured">
+      <div class="kpi-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+      <div class="kpi-body"><span>TOTAL NOMINAL DIAJUKAN</span><strong id="yayasanKpiDiajukan">Rp 0</strong></div>
+      <div class="kpi-right"><i class="fa-solid fa-file-invoice"></i></div>
+      <div class="kpi-yoy" id="yayasanKpiYoYDiajukan"></div>
+    </div>
+
+    <div class="dash-kpi green kpi-featured">
+      <div class="kpi-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+      <div class="kpi-body"><span>TOTAL REALISASI</span><strong id="yayasanKpiRealisasi">Rp 0</strong></div>
+      <div class="kpi-right"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="kpi-yoy" id="yayasanKpiYoYRealisasi"></div>
+    </div>
+
+    <div class="dash-kpi magenta">
+      <div class="kpi-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+      <div class="kpi-body"><span>TOTAL EFISIENSI (SISA ANGGARAN)</span><strong id="yayasanKpiEfisiensi">Rp 0</strong></div>
+      <div class="kpi-right"><i class="fa-solid fa-arrow-trend-down"></i></div>
+      <div class="kpi-yoy" id="yayasanKpiYoYEfisiensi"></div>
+    </div>
+
+    <div class="dash-kpi teal">
+      <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
+      <div class="kpi-body"><span>TOTAL REALISASI (%)</span><strong id="yayasanKpiPersen">0%</strong></div>
+      <div class="kpi-right"><i class="fa-solid fa-gauge-high"></i></div>
+      <div class="kpi-yoy" id="yayasanKpiYoYPersen"></div>
+    </div>
+  </div>
+
+  <div class="dash-grid-4">
+    <div class="dash-card status-modern-card command-panel panel-work">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-list-check"></i><span>STATUS PEKERJAAN</span>
+        <span class="chart-total-badge" id="yayasanStatusWorkTotal">TOTAL 0</span>
+      </div>
+      <div class="dash-chart chart-pie status-work-chart"><canvas id="yayasanChartStatusPekerjaan"></canvas></div>
+      <div class="status-summary-grid" id="yayasanStatusWorkSummary"></div>
+    </div>
+
+    <div class="dash-card status-modern-card command-panel panel-payment">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-money-bill-transfer"></i><span>STATUS PENCAIRAN KEUANGAN</span>
+        <span class="chart-total-badge" id="yayasanStatusPaymentTotal">TOTAL 0</span>
+      </div>
+      <div class="dash-chart chart-pie status-work-chart"><canvas id="yayasanChartStatusPencairan"></canvas></div>
+      <div class="status-summary-grid payment-summary-grid" id="yayasanStatusPaymentSummary"></div>
+    </div>
+
+    <div class="dash-card status-modern-card command-panel panel-database">
+      <div class="dash-card-title"><i class="fa-solid fa-database"></i><span>STATUS DATABASE</span></div>
+      <div class="dash-chart chart-pie database-status-chart"><canvas id="yayasanChartStatusDatabase"></canvas></div>
+      <div class="database-summary" id="yayasanDatabaseSummary"></div>
+    </div>
+
+    <div class="dash-card command-panel panel-vendor">
+      <div class="dash-card-title"><i class="fa-solid fa-user-tie"></i><span>TOP 5 VENDOR (REALISASI)</span></div>
+      <div class="dash-chart chart-vendor" style="position:relative">
+        <canvas id="yayasanChartTopVendor"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-grid-bottom requested-bottom-row">
+    <div class="dash-card command-panel panel-bagian">
+      <div class="dash-card-title"><i class="fa-solid fa-users"></i><span>REALISASI PER BAGIAN (ANGGARAN VS REALISASI)</span></div>
+      <div class="dash-chart chart-bottom"><canvas id="yayasanChartRealisasiBagian"></canvas></div>
+    </div>
+
+    <div class="dash-card command-panel panel-bidang bidang-summary-panel">
+      <div class="bidang-summary-head">
+        <div class="dash-card-title bidang-summary-title">
+          <i class="fa-solid fa-network-wired"></i><span>RINGKASAN PER BIDANG UTAMA</span>
+        </div>
+      </div>
+      <div id="yayasanBidangSummaryList" class="bidang-summary-list">
+        <div class="bidang-summary-empty">Memuat ringkasan Yayasan...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-latest-trend-row dashboard-latest-trend-stack">
+    <!-- TREND YAYASAN DITAMPILKAN DI ATAS -->
+    <div class="dash-card trend-full-card">
+      <div class="dash-card-title">
+        <i class="fa-solid fa-chart-line"></i>
+        <div class="trend-title-wrap"><span>TREN BY MONTH &amp; YEAR — YAYASAN</span></div>
+        <div class="trend-chart-filter">
+          <label for="yayasanTrendYearFilter">Tahun</label>
+          <select id="yayasanTrendYearFilter" onchange="renderYayasanTrend();renderYayasanLatest();"><option value="">Semua Tahun</option></select>
+        </div>
+      </div>
+      <div class="trend-full-chart"><canvas id="yayasanChartTrend"></canvas></div>
+    </div>
+
+    <!-- TABEL PENGADAAN TERBARU DI BAWAH TREND -->
+    <div class="dash-card latest-procurement-card">
+      <div class="procurement-panel-head latest-head">
+        <div class="procurement-panel-title">
+          <span class="procurement-panel-icon"><i class="fa-solid fa-table-list"></i></span>
+          <div>
+            <strong>PENGADAAN TERBARU — YAYASAN</strong>
+            <small>Monitoring pekerjaan berstatus PROGRES dan/atau pencairan berstatus PROSES. Jika tidak ada, tampil 10 nominal anggaran terbesar.</small>
+          </div>
+        </div>
+        <button class="dash-view-all latest-view-all" onclick="showPage('data')">Lihat Semua <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="latest-procurement-wrap">
+        <table class="latest-procurement-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>TGL PPA</th>
+              <th>BIDANG</th>
+              <th>SUB BAGIAN</th>
+              <th>RENCANA ANGGARAN KERJA</th>
+              <th>NOMINAL ANGGARAN</th>
+              <th>REALISASI</th>
+              <th>STATUS PEKERJAAN</th>
+              <th>STATUS PENCAIRAN</th>
+            </tr>
+          </thead>
+          <tbody id="yayasanLatestProcurement"><tr><td colspan="9" class="latest-empty">Memuat data Yayasan...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= DATA PROCUREMENT PAGE ================= -->
+        <section id="data" class="page-section">
+
+    <!-- ================= DATA TABLE SECTION ================= -->
+    <div class="glass-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60">
+      <div class="p-5 border-b border-slate-700/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-table text-emerald-400"></i>
+            Rincian Data Procurement
+          </h3>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+          <div class="relative">
+            <input
+              type="text"
+              id="searchTable"
+              onkeyup="applyProcurementFilters()"
+              placeholder="Cari: buku, seragam ..."
+              aria-label="Cari"
+              class="glass-input text-xs pl-8 pr-3 py-2 rounded-xl text-white w-48 sm:w-56"
+            >
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+          </div>
+
+          <select
+            id="dataFilterBidang"
+            onchange="applyProcurementFilters()"
+            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
+          >
+            <option value="">-- Semua Bidang --</option>
+            <option value="PENDIDIKAN">PENDIDIKAN</option>
+            <option value="SEKRETARIAT PENDIDIKAN">SEKRETARIAT PENDIDIKAN</option>
+            <option value="BIDANG PENGEMBANGAN PENDIDIKAN">BIDANG PENGEMBANGAN PENDIDIKAN</option>
+            <option value="KEUANGAN PENDIDIKAN">KEUANGAN PENDIDIKAN</option>
+          </select>
+
+          <select
+            id="dataFilterPeriodeThn"
+            onchange="applyProcurementFilters()"
+            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
+          >
+            <option value="">-- Semua Periode Thn --</option>
+            <option value="2024/2025">2024/2025</option>
+            <option value="2025/2026">2025/2026</option>
+            <option value="2026/2027">2026/2027</option>
+            <option value="2027/2028">2027/2028</option>
+          </select>
+
+          <select
+            id="dataFilterBagian"
+            onchange="applyProcurementFilters()"
+            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
+          >
+            <option value="">-- Semua Bagian --</option>
+          </select>
+
+          <select
+            id="dataFilterLevel"
+            onchange="handleDataProcurementLevelChange()"
+            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
+            aria-label="Filter Level"
+          >
+            <option value="">-- Semua Level --</option>
+            <option value="DIREKTORAT PENDIDIKAN">DIREKTORAT PENDIDIKAN</option>
+            <option value="YAYASAN">YAYASAN</option>
+          </select>
+
+          <button
+            type="button"
+            onclick="printProcurementReport()"
+            class="procurement-print-btn"
+            title="Cetak seluruh data procurement dalam format landscape"
+          >
+            <i class="fa-solid fa-print"></i>
+            <span>PRINT / CETAK</span>
+          </button>
+
+          <button
+            onclick="resetProcurementFilters()"
+            class="text-xs text-cyan-400 hover:text-white underline px-1"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TOTAL RINCIAN DATA PROCUREMENT
+           Nilai mengikuti data yang sedang tampil setelah filter.
+      ========================================================== -->
+      <div id="procurementTotals" class="procurement-total-panel">
+        <div class="procurement-total-head">
+          <div class="procurement-total-title">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Total Data Procurement</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="ket-calc-open-btn" onclick="openKeteranganCalculator()" title="Hitung T1/T2/T3 dari kolom Keterangan">
+              <i class="fa-solid fa-wand-magic-sparkles"></i><span>Asisten Hitung</span>
+            </button>
+            <span id="procurementTotalCount" class="procurement-total-count">0 data</span>
+          </div>
+        </div>
+
+        <div class="procurement-total-grid">
+          <div class="procurement-total-card total-anggaran">
+            <div class="procurement-total-icon">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div class="procurement-total-info">
+              <span>Total Nominal Anggaran</span>
+              <strong id="totalNominalAnggaran">Rp 0</strong>
+            </div>
+          </div>
+
+          <div class="procurement-total-card total-diajukan">
+            <div class="procurement-total-icon">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <div class="procurement-total-info">
+              <span>Total Nominal Diajukan</span>
+              <strong id="totalNominalDiajukan">Rp 0</strong>
+            </div>
+          </div>
+
+          <div class="procurement-total-card total-realisasi">
+            <div class="procurement-total-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="procurement-total-info">
+              <span>Total Realisasi</span>
+              <strong id="totalRealisasi">Rp 0</strong>
+            </div>
+          </div>
+
+          <div class="procurement-total-card total-efisiensi">
+            <div class="procurement-total-icon">
+              <i class="fa-solid fa-piggy-bank"></i>
+            </div>
+            <div class="procurement-total-info">
+              <span>Total Efisiensi</span>
+              <strong id="totalEfisiensi">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+     
+<!-- =========================================================
+     ASISTEN HITUNG KETERANGAN
+========================================================= -->
+<div id="keteranganCalcOverlay" class="ket-calc-overlay" aria-hidden="true">
+  <div class="ket-calc-dialog" role="dialog" aria-modal="true" aria-labelledby="keteranganCalcTitle">
+    <div class="ket-calc-head">
+      <div>
+        <div class="ket-calc-title" id="keteranganCalcTitle">
+          <span class="ket-calc-title-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <div>
+            <div>Asisten Hitung Keterangan</div>
+            <div class="ket-calc-subtitle">Ketik dengan bahasa bebas — asisten mencari dan menghitung dari seluruh data procurement dan semua kolom.</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="ket-calc-close" onclick="closeKeteranganCalculator()" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="ket-calc-body">
+      <div class="ket-calc-input-wrap">
+        <input
+          id="keteranganCalcInput"
+          class="ket-calc-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Contoh: total buku SDIT sampai SMKI beserta T1 T2 T3 / total seragam yang belum cair tagihan"
+          oninput="handleKeteranganCalcInput()"
+        >
+        <i class="fa-solid fa-magnifying-glass ket-calc-input-icon"></i>
+      </div>
+
+      <div class="ket-calc-chips" aria-label="Pilihan cepat">
+        <button type="button" class="ket-calc-chip" onclick="setKeteranganCalcQuery('Total T1')">Total T1</button>
+        <button type="button" class="ket-calc-chip" onclick="setKeteranganCalcQuery('Total buku SDIT sampai SMKI beserta T1 T2 T3')">Total buku SDIT</button>
+        <button type="button" class="ket-calc-chip" onclick="setKeteranganCalcQuery('Total seragam yang belum cair tagihan')">Seragam • Cair Tagihan</button>
+        <button type="button" class="ket-calc-chip" onclick="setKeteranganCalcQuery('Total pengadaan bagian keuangan')">Bagian Keuangan</button>
+      </div>
+
+      <div class="ket-calc-context">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="keteranganCalcContext">Membaca data procurement yang sedang tampil...</span>
+      </div>
+
+      <div id="keteranganCalcResult" class="ket-calc-result empty">
+        Ketik pertanyaan seperti <strong style="color:#8bdfff;margin:0 4px">total buku SDIT berapa?</strong> atau <strong style="color:#8bdfff;margin:0 4px">total seragam yang sudah cair tagihan?</strong>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE WRAPPER -->
+<div id="tableWrapper">
+
+  <!-- TABEL -->
+  <div id="tableScroll" class="overflow-x-auto max-h-[500px]">
+    <table id="procurementTable"
+       class="text-left text-xs text-slate-300"
+       style="width: max-content;">
+
+      <thead class="bg-slate-900/90 text-slate-200 uppercase font-semibold sticky top-0 z-10 border-b border-slate-700">
+        <tr>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="0">NO</button><span class="column-sort-indicator" id="sortIndicator0">↕</span></div><select class="column-filter" data-filter-col="0" aria-label="Filter NO"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="1">BIDANG</button><span class="column-sort-indicator" id="sortIndicator1">↕</span></div><select class="column-filter" data-filter-col="1" aria-label="Filter BIDANG"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="2">BAGIAN</button><span class="column-sort-indicator" id="sortIndicator2">↕</span></div><select class="column-filter" data-filter-col="2" aria-label="Filter BAGIAN"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="3">TIMELINE</button><span class="column-sort-indicator" id="sortIndicator3">↕</span></div><select class="column-filter" data-filter-col="3" aria-label="Filter TIMELINE"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="4">RENCANA ANGGARAN KERJA</button><span class="column-sort-indicator" id="sortIndicator4">↕</span></div><select class="column-filter" data-filter-col="4" aria-label="Filter RENCANA ANGGARAN KERJA"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="5">NOMINAL ANGGARAN</button><span class="column-sort-indicator" id="sortIndicator5">↕</span></div><select class="column-filter" data-filter-col="5" aria-label="Filter NOMINAL ANGGARAN"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="6">NOMINAL DIAJUKAN (PPA)</button><span class="column-sort-indicator" id="sortIndicator6">↕</span></div><select class="column-filter" data-filter-col="6" aria-label="Filter NOMINAL DIAJUKAN (PPA)"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="7">REALISASI</button><span class="column-sort-indicator" id="sortIndicator7">↕</span></div><select class="column-filter" data-filter-col="7" aria-label="Filter REALISASI"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-right"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="8">EFISIENSI</button><span class="column-sort-indicator" id="sortIndicator8">↕</span></div><select class="column-filter" data-filter-col="8" aria-label="Filter EFISIENSI"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="9">STATUS WORK</button><span class="column-sort-indicator" id="sortIndicator9">↕</span></div><select class="column-filter" data-filter-col="9" aria-label="Filter STATUS WORK"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="10">TGL SELESAI</button><span class="column-sort-indicator" id="sortIndicator10">↕</span></div><select class="column-filter" data-filter-col="10" aria-label="Filter TGL SELESAI"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="11">STATUS CAIR</button><span class="column-sort-indicator" id="sortIndicator11">↕</span></div><select class="column-filter" data-filter-col="11" aria-label="Filter STATUS CAIR"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="12">TANGGAL PENCAIRAN</button><span class="column-sort-indicator" id="sortIndicator12">↕</span></div><select class="column-filter" data-filter-col="12" aria-label="Filter TANGGAL PENCAIRAN"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="13">VENDOR</button><span class="column-sort-indicator" id="sortIndicator13">↕</span></div><select class="column-filter" data-filter-col="13" aria-label="Filter VENDOR"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="14">PERIODE THN</button><span class="column-sort-indicator" id="sortIndicator14">↕</span></div><select class="column-filter" data-filter-col="14" aria-label="Filter PERIODE THN"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="15">KETERANGAN</button><span class="column-sort-indicator" id="sortIndicator15">↕</span></div><select class="column-filter" data-filter-col="15" aria-label="Filter KETERANGAN"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="16">DATABASE</button><span class="column-sort-indicator" id="sortIndicator16">↕</span></div><select class="column-filter" data-filter-col="16" aria-label="Filter DATABASE"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="17">BERKAS PDF</button><span class="column-sort-indicator" id="sortIndicator17">↕</span></div><select class="column-filter" data-filter-col="17" aria-label="Filter BERKAS PDF"><option value="">Semua</option></select></th>
+          <th class="px-3 py-3 text-center"><div class="column-head-tools"><button type="button" class="column-sort-btn" data-col="18">EDIT</button><span class="column-sort-indicator" id="sortIndicator18">↕</span></div></th>
+        </tr>
+      </thead>
+
+      <tbody id="tableBody" class="divide-y divide-slate-800">
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+      <!-- Table Footer / Count -->
+      <div class="p-3 bg-slate-900/50 border-t border-slate-800 text-xs text-slate-400 flex justify-between items-center">
+        <span>Menampilkan <strong id="rowCount" class="text-emerald-400">0</strong> data pengadaan</span>
+        <span>Aplikasi Procurement Direktorat Pendidikan By Fadhil © 2026</span>
+      </div>
+    </div>
+
+        </section>
+
+        <!-- ================= PENGADAAN PAGE ================= -->
+        <section id="pengadaan" class="page-section">
+          <div class="glass-card rounded-2xl shadow-xl border border-slate-700/60 menu-page-card p-8">
+            <div class="text-center max-w-xl">
+              <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                <i class="fa-solid fa-cart-shopping text-2xl"></i>
+              </div>
+              <h2 class="text-xl font-bold text-white mb-2">Pengadaan</h2>
+              <p class="text-sm text-slate-400 mb-6">Kelola dan tambahkan transaksi pengadaan barang dan jasa.</p>
+              <button onclick="openModalForm()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-lg shadow-emerald-600/20 transition">
+                <i class="fa-solid fa-plus mr-2"></i>Tambah Pengadaan
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- ================= LAPORAN PAGE ================= -->
+        <section id="laporan" class="page-section">
+          <div class="report-wrap">
+
+            <!-- FILTER SELALU PALING ATAS DAN KHUSUS HALAMAN LAPORAN -->
+            <!-- FILTER LAPORAN: BERDIRI SENDIRI, TIDAK MENGUBAH DASHBOARD / DATA PROCUREMENT -->
+            <div class="report-card mb-4 report-no-print report-filter-top">
+              <div class="report-head">
+                <div>
+                  <div class="report-title"><i class="fa-solid fa-file-lines text-purple-400 mr-1"></i> Filter Laporan Procurement</div>
+                  <div class="report-subtitle">Filter ini khusus untuk Laporan Procurement dan tidak mengubah Dashboard.</div>
+                </div>
+                <button onclick="resetReportFilters()" class="text-[9px] text-cyan-400 hover:text-white underline">
+                  Reset Filter
+                </button>
+              </div>
+              <div class="report-body">
+                <div class="report-filter-grid">
+                  <div class="report-filter">
+                    <label>Level <span style="color:#fb7185">(Wajib dipilih)</span></label>
+                    <select id="reportFilterLevel" required>
+                      <option value="">Pilih Level terlebih dahulu</option>
+                    </select>
+                  </div>
+                  <div class="report-filter">
+                    <label>Periode Tahun</label>
+                    <select id="reportFilterPeriode">
+                      <option value="">Semua Periode</option>
+                      <option value="2024/2025">2024/2025</option>
+                      <option value="2025/2026">2025/2026</option>
+                      <option value="2026/2027">2026/2027</option>
+                      <option value="2027/2028">2027/2028</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Dari Bulan</label>
+                    <select id="reportFilterMonthStart" onchange="applyReportFilters()">
+                      <option value="0">Juli</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Ke Bulan</label>
+                    <select id="reportFilterMonthEnd" onchange="applyReportFilters()">
+                      <option value="11">Juni</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Bidang</label>
+                    <select id="reportFilterBidang" disabled>
+                      <option value="">Pilih level terlebih dahulu</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Bagian</label>
+                    <select id="reportFilterBagian">
+                      <option value="">Semua Bagian</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Status Pekerjaan</label>
+                    <select id="reportFilterStatusWork">
+                      <option value="">Semua Status</option>
+                      <option value="DONE">DONE</option>
+                      <option value="PROGRES">PROGRES</option>
+                      <option value="PROSES PENCAIRAN HARGA">PROSES PENCAIRAN HARGA</option>
+                      <option value="PENDING">PENDING</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Status Pencairan</label>
+                    <select id="reportFilterStatusCair">
+                      <option value="">Semua Status</option>
+                      <option value="CAIR TAGIHAN">CAIR TAGIHAN</option>
+                      <option value="PROSES">PROSES</option>
+                    </select>
+                  </div>
+
+                  <div class="report-filter">
+                    <label>Cari</label>
+                    <input id="reportFilterSearch" type="text" placeholder="Vendor, bagian, RAK..." />
+                  </div>
+                </div>
+            </div>
+
+
+            <!-- HEADER LAPORAN — SATU HEADER UTAMA -->
+            <div class="report-hero report-main-hero">
+              <div class="report-hero-grid">
+                <div>
+                  <div class="report-kicker"><i class="fa-solid fa-file-signature mr-1"></i> Report Center • Management Reporting</div>
+                  <div class="report-hero-title">
+                    Laporan Procurement
+                    <span class="report-count-badge report-hero-count">
+                      <i class="fa-solid fa-database"></i>
+                      <span id="reportDataCount">0</span> data
+                    </span>
+                  </div>
+
+                  <div class="module-badge formal"><i class="fa-solid fa-file-signature"></i> LAPORAN FORMAL • DETAIL TRANSAKSI</div>
+                </div>
+                <div class="report-hero-right report-no-print">
+                  <div class="report-mode">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <div><strong>FORMAL REPORT</strong><small>Siap diekspor</small></div>
+                  </div>
+                  <div class="report-hero-actions">
+                    <button type="button" onclick="printReport()" class="report-btn secondary" title="Cetak Laporan Procurement dalam format A4 Landscape">
+                      <i class="fa-solid fa-print"></i> Print Laporan
+                    </button>
+                    <button onclick="exportReportExcel()" class="report-btn primary">
+                      <i class="fa-solid fa-file-excel"></i> Export Excel
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="reportPrintSummary" class="report-print-summary report-print-only"></div>
+            </div>
+
+            <!-- KPI -->
+            <div class="report-kpis mb-4">
+              <div class="report-kpi">
+                <div class="report-kpi-label">Total Pengadaan</div>
+                <div id="reportKpiCount" class="report-kpi-value cyan">0</div>
+                <div id="reportKpiCountCompare" class="report-kpi-compare is-flat"><i class="fa-solid fa-minus"></i><span>—</span></div>
+                <div class="report-kpi-foot">Transaksi terfilter</div>
+              </div>
+              <div class="report-kpi">
+                <div class="report-kpi-label">Total Anggaran</div>
+                <div id="reportKpiAnggaran" class="report-kpi-value orange">Rp 0</div>
+                <div id="reportKpiAnggaranCompare" class="report-kpi-compare is-flat"><i class="fa-solid fa-minus"></i><span>—</span></div>
+                <div class="report-kpi-foot">Nominal anggaran</div>
+              </div>
+              <div class="report-kpi">
+                <div class="report-kpi-label">Total Diajukan</div>
+                <div id="reportKpiDiajukan" class="report-kpi-value green">Rp 0</div>
+                <div id="reportKpiDiajukanCompare" class="report-kpi-compare is-flat"><i class="fa-solid fa-minus"></i><span>—</span></div>
+                <div class="report-kpi-foot">Nominal PPA</div>
+              </div>
+              <div class="report-kpi">
+                <div class="report-kpi-label">Total Realisasi</div>
+                <div id="reportKpiRealisasi" class="report-kpi-value pink">Rp 0</div>
+                <div id="reportKpiRealisasiCompare" class="report-kpi-compare is-flat"><i class="fa-solid fa-minus"></i><span>—</span></div>
+                <div class="report-kpi-foot">Realisasi aktual</div>
+              </div>
+              <div class="report-kpi">
+                <div class="report-kpi-label">Total Efisiensi</div>
+                <div id="reportKpiEfisiensi" class="report-kpi-value purple">Rp 0</div>
+                <div id="reportKpiEfisiensiCompare" class="report-kpi-compare is-flat"><i class="fa-solid fa-minus"></i><span>—</span></div>
+                <div class="report-kpi-foot">Sisa / penghematan</div>
+              </div>
+              <div class="report-kpi">
+                <div class="report-kpi-label">% Realisasi</div>
+                <div id="reportKpiPersen" class="report-kpi-value cyan">0%</div>
+                <div id="reportKpiPersenCompare" class="report-kpi-compare is-flat"><i class="fa-solid fa-minus"></i><span>—</span></div>
+                <div class="report-kpi-foot">Realisasi ÷ anggaran</div>
+              </div>
+            </div>
+
+            <!-- ANALISA PROCUREMENT DINAMIS - MENGIKUTI FILTER LAPORAN -->
+            <div class="report-analysis" id="reportAnalysisPanel">
+              <div class="report-analysis-head">
+                <div>
+                  <div class="report-analysis-title"><i class="fa-solid fa-chart-line text-purple-400 mr-1"></i> Analisa Procurement</div>
+                  <div id="reportAnalysisSubtitle" class="report-analysis-subtitle">Analisa otomatis berdasarkan data dan filter laporan aktif.</div>
+                </div>
+                <div id="reportAnalysisBadge" class="report-analysis-badge"><i class="fa-solid fa-filter"></i> Semua Periode</div>
+              </div>
+              <div class="report-analysis-body">
+                <div class="report-analysis-grid">
+                  <div class="report-analysis-metric"><div class="report-analysis-metric-label">Realisasi Anggaran</div><div id="analysisMetricRealisasi" class="report-analysis-metric-value">0%</div><div id="analysisMetricRealisasiNote" class="report-analysis-metric-note">Realisasi dibanding anggaran</div></div>
+                  <div class="report-analysis-metric"><div class="report-analysis-metric-label">Efisiensi</div><div id="analysisMetricEfisiensi" class="report-analysis-metric-value">Rp 0</div><div id="analysisMetricEfisiensiNote" class="report-analysis-metric-note">Sisa anggaran</div></div>
+                  <div class="report-analysis-metric"><div class="report-analysis-metric-label">Penyelesaian</div><div id="analysisMetricDone" class="report-analysis-metric-value">0%</div><div id="analysisMetricDoneNote" class="report-analysis-metric-note">Transaksi berstatus DONE</div></div>
+                  <div class="report-analysis-metric"><div class="report-analysis-metric-label">Pencairan</div><div id="analysisMetricCair" class="report-analysis-metric-value">0%</div><div id="analysisMetricCairNote" class="report-analysis-metric-note">Transaksi sudah cair</div></div>
+                </div>
+                <div class="report-analysis-text">
+                  <div class="report-analysis-narrative">
+                    <div class="report-analysis-label"><i class="fa-solid fa-file-lines mr-1"></i> Hasil Analisa</div>
+                    <p id="reportAnalysisNarrative">Belum ada data yang dapat dianalisis.</p>
+                  </div>
+                  <div class="report-analysis-highlights">
+                    <div class="report-analysis-label"><i class="fa-solid fa-bullseye mr-1"></i> Temuan Utama</div>
+                    <ul id="reportAnalysisHighlights"><li>Belum ada data.</li></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-grid">
+
+              <!-- STATUS PEKERJAAN -->
+              <div class="report-card report-span-6">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Rekap Status Pekerjaan</div>
+                    <div class="report-subtitle">Jumlah dan persentase transaksi</div>
+                  </div>
+                  <div class="report-reference-period" aria-label="Periode laporan"><i class="fa-regular fa-calendar-days"></i><span class="report-period-value">Semua Periode</span><i class="fa-solid fa-chevron-down report-period-chevron"></i></div>
+                  <div class="report-icon"><i class="fa-solid fa-list-check"></i></div>
+                </div>
+                <div class="report-body">
+                  <div id="reportStatusWorkGrid" class="report-status-grid"></div>
+                </div>
+              </div>
+
+              <!-- STATUS PENCAIRAN -->
+              <div class="report-card report-span-3">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Rekap Pencairan</div>
+                    <div class="report-subtitle">Status pembayaran</div>
+                  </div>
+                  <div class="report-reference-period" aria-label="Periode laporan"><i class="fa-regular fa-calendar-days"></i><span class="report-period-value">Semua Periode</span><i class="fa-solid fa-chevron-down report-period-chevron"></i></div>
+                  <div class="report-icon" style="color:#00e6b8;border-color:rgba(0,230,184,.32);background:rgba(0,230,184,.08)">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                  </div>
+                </div>
+                <div class="report-body">
+                  <div id="reportStatusCairGrid" class="report-status-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+                </div>
+              </div>
+
+              <!-- PERFORMA -->
+              <div class="report-card report-span-3">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Performa</div>
+                    <div class="report-subtitle">Indikator utama</div>
+                  </div>
+                  <div class="report-reference-period" aria-label="Periode laporan"><i class="fa-regular fa-calendar-days"></i><span class="report-period-value">Semua Periode</span><i class="fa-solid fa-chevron-down report-period-chevron"></i></div>
+                  <div class="report-icon" style="color:#7B61FF;border-color:rgba(155,92,255,.32);background:rgba(155,92,255,.08)">
+                    <i class="fa-solid fa-gauge-high"></i>
+                  </div>
+                </div>
+                <div class="report-body">
+                  <div class="report-perf-list">
+                    <div class="report-perf-item">
+                      <div class="perf-top"><span class="perf-label">Realisasi Anggaran</span><b id="reportPerfRealisasi" class="perf-value text-cyan-400">0%</b></div>
+                      <div class="report-progress"><span id="reportPerfRealisasiBar" style="width:0%"></span></div>
+                    </div>
+                    <div class="report-perf-item">
+                      <div class="perf-top"><span class="perf-label">Diajukan / Anggaran</span><b id="reportPerfDiajukan" class="perf-value text-emerald-400">0%</b></div>
+                      <div class="report-progress"><span id="reportPerfDiajukanBar" style="width:0%"></span></div>
+                    </div>
+                    <div class="report-perf-item">
+                      <div class="perf-top"><span class="perf-label">Pekerjaan DONE</span><b id="reportPerfDone" class="perf-value text-purple-400">0%</b></div>
+                      <div class="report-progress"><span id="reportPerfDoneBar" style="width:0%"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- REKAP BIDANG -->
+              <div class="report-card report-span-7">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Rekap Per Bidang Utama</div>
+                    <div class="report-subtitle">Anggaran, diajukan, realisasi dan efisiensi</div>
+                  </div>
+                  <div class="report-reference-period" aria-label="Periode laporan"><i class="fa-regular fa-calendar-days"></i><span class="report-period-value">Semua Periode</span><i class="fa-solid fa-chevron-down report-period-chevron"></i></div>
+                  <div class="report-icon"><i class="fa-solid fa-building-columns"></i></div>
+                </div>
+                <div class="report-body">
+                  <div class="report-table-wrap">
+                    <table class="report-table">
+                      <thead>
+                        <tr>
+                          <th>Bidang</th>
+                          <th class="num">Data</th>
+                          <th class="num">Anggaran</th>
+                          <th class="num">Diajukan</th>
+                          <th class="num">Realisasi</th>
+                          <th class="num">Efisiensi</th>
+                          <th class="num">% Realisasi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="reportBidangBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- REKAP BAGIAN -->
+              <div class="report-card report-span-5">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Rekap Per Bagian</div>
+                    <div class="report-subtitle">Distribusi realisasi per bagian</div>
+                  </div>
+                  <div class="report-reference-period" aria-label="Periode laporan"><i class="fa-regular fa-calendar-days"></i><span class="report-period-value">Semua Periode</span><i class="fa-solid fa-chevron-down report-period-chevron"></i></div>
+                  <div class="report-icon" style="color:#D85CFF;border-color:rgba(255,60,172,.32);background:rgba(255,60,172,.08)">
+                    <i class="fa-solid fa-sitemap"></i>
+                  </div>
+                </div>
+                <div class="report-body">
+                  <div class="report-table-wrap">
+                    <table class="report-table" style="min-width:480px">
+                      <thead>
+                        <tr>
+                          <th>Bagian</th>
+                          <th class="num">Data</th>
+                          <th class="num">Realisasi</th>
+                          <th class="num">% Anggaran</th>
+                        </tr>
+                      </thead>
+                      <tbody id="reportBagianBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TREND -->
+              <div class="report-card report-span-12">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Tren Realisasi Bulanan & Periode Tahun</div>
+                  </div>
+                  <div class="report-trend-filter report-trend-filter-group">
+                    <span class="report-trend-follow-filter"><i class="fa-solid fa-filter"></i> Mengikuti filter di atas</span>
+                  </div>
+                  <div class="report-icon" style="color:#00e6b8;border-color:rgba(0,230,184,.32);background:rgba(0,230,184,.08)">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                </div>
+                <div class="report-body">
+                  <div style="height:330px">
+                    <canvas id="reportTrendChart"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DETAIL -->
+              <div class="report-card report-span-12 report-detail-card">
+                <div class="report-head">
+                  <div>
+                    <div class="report-title">Detail Laporan Procurement</div>
+                    <div class="report-subtitle">Daftar transaksi sesuai filter laporan</div>
+                  </div>
+                  <div class="report-icon" style="color:#7B61FF;border-color:rgba(155,92,255,.32);background:rgba(155,92,255,.08)">
+                    <i class="fa-solid fa-table-list"></i>
+                  </div>
+                </div>
+                <div class="report-body">
+                  <div class="report-table-wrap">
+                    <table class="report-table" style="min-width:1250px">
+                      <thead>
+                        <tr>
+                          <th>No</th>
+                          <th>Bidang</th>
+                          <th>Bagian</th>
+                          <th>Periode</th>
+                          <th>Timeline</th>
+                          <th>Rencana Anggaran Kerja</th>
+                          <th class="num">Anggaran</th>
+                          <th class="num">Diajukan</th>
+                          <th class="num">Realisasi</th>
+                          <th class="num">Efisiensi</th>
+                          <th>Status Work</th>
+                          <th>Status Cair</th>
+                          <th>Vendor</th>
+                        </tr>
+                      </thead>
+                      <tbody id="reportDetailBody"></tbody>
+                    </table>
+                  </div>
+                  <div id="reportDetailEmpty" class="report-empty hidden">Tidak ada data sesuai filter laporan.</div>
+                </div>
+              </div>
+
+              <div class="report-span-12 report-note report-print-only">
+                Laporan Procurement — Direktorat Pendidikan & Unit Pendidikan
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+
+
+        <!-- ================= LAPORAN PERBANDINGAN TAHUNAN ================= -->
+        <section id="laporanTahunan" class="page-section">
+          <div class="annual-report-wrap">
+            <div class="annual-hero">
+              <div class="annual-kicker"><i class="fa-solid fa-chart-column mr-1"></i> Annual Procurement Performance Report</div>
+              <div class="annual-subtitle">
+                Analisis strategis antar-periode untuk membandingkan kinerja pengadaan dari tahun ke tahun: volume transaksi, anggaran, pengajuan, realisasi, efisiensi, serta tren persentase. Modul ini tidak menggantikan Laporan detail.
+              </div>
+              <div class="module-badge strategic"><i class="fa-solid fa-chart-line"></i> ANALISIS STRATEGIS • YEAR-TO-YEAR</div>
+              <div class="annual-filter">
+                <div class="annual-filter-field">
+                  <label for="annualFilterStart">Periode Tahun Awal</label>
+                  <select id="annualFilterStart" class="annual-select"><option value="">Semua Tahun</option></select>
+                </div>
+                <div class="annual-filter-field">
+                  <label for="annualFilterEnd">Periode Tahun Akhir</label>
+                  <select id="annualFilterEnd" class="annual-select"><option value="">Semua Tahun</option></select>
+                </div>
+                <div class="annual-filter-field">
+                  <label for="annualFilterLevel">Level <span style="color:#fb7185">*</span></label>
+                  <select id="annualFilterLevel" class="annual-select" required><option value="">Pilih Level terlebih dahulu</option></select>
+                </div>
+                <div class="annual-filter-field">
+                  <label for="annualFilterBidang">Bidang</label>
+                  <select id="annualFilterBidang" class="annual-select" disabled><option value="">Semua Bidang</option></select>
+                </div>
+                <div class="annual-filter-field">
+                  <label for="annualFilterBagian">Bagian</label>
+                  <select id="annualFilterBagian" class="annual-select" disabled><option value="">Semua Bagian</option></select>
+                </div>
+                <div class="annual-filter-field">
+                  <label for="annualFilterMonthStart">Dari Bulan</label>
+                  <select id="annualFilterMonthStart" class="annual-select"><option value="0">Juli</option></select>
+                </div>
+                <div class="annual-filter-field">
+                  <label for="annualFilterMonthEnd">Ke Bulan</label>
+                  <select id="annualFilterMonthEnd" class="annual-select"><option value="11">Juni</option></select>
+                </div>
+                <button class="annual-btn" onclick="renderAnnualReport()"><i class="fa-solid fa-arrows-rotate mr-1"></i> Tampilkan</button>
+                <button class="annual-btn secondary" onclick="resetAnnualReport()"><i class="fa-solid fa-filter-circle-xmark mr-1"></i> Reset</button>
+                <button class="annual-btn annual-print-button" type="button" onclick="printAnnualComparisonReport()"><i class="fa-solid fa-print mr-1"></i> Print</button>
+              </div> 
+            </div>
+
+
+            <div id="annualPrintArea" class="annual-print-area">
+            <div class="annual-kpis">
+              <div class="annual-kpi"><div class="annual-kpi-label">Total Transaksi</div><div id="annualKpiCount" class="annual-kpi-value">0</div><div class="annual-kpi-note">seluruh periode terpilih</div></div>
+              <div class="annual-kpi"><div class="annual-kpi-label">Total Anggaran</div><div id="annualKpiAnggaran" class="annual-kpi-value">Rp 0</div><div class="annual-kpi-note">nilai anggaran</div></div>
+              <div class="annual-kpi"><div class="annual-kpi-label">Total Diajukan</div><div id="annualKpiDiajukan" class="annual-kpi-value">Rp 0</div><div class="annual-kpi-note">nilai pengajuan PPA</div></div>
+              <div class="annual-kpi"><div class="annual-kpi-label">Total Realisasi</div><div id="annualKpiRealisasi" class="annual-kpi-value">Rp 0</div><div id="annualKpiRealisasiNote" class="annual-kpi-note">0% dari anggaran</div></div>
+              <div class="annual-kpi"><div class="annual-kpi-label">Total Efisiensi</div><div id="annualKpiEfisiensi" class="annual-kpi-value">Rp 0</div><div id="annualKpiEfisiensiNote" class="annual-kpi-note">0% dari anggaran</div></div>
+            </div>
+
+            <div class="annual-grid">
+              <div class="annual-card annual-span-7 annual-chart-card">
+                <div class="annual-chart-head">
+                  <div class="annual-chart-title-wrap">
+                    <div class="annual-chart-icon cyan"><i class="fa-solid fa-chart-column"></i></div>
+                    <div>
+                      <div class="annual-card-title">Perbandingan Anggaran vs Realisasi per Tahun</div>
+                      <div class="annual-card-sub">Visualisasi anggaran dan realisasi per tahun berdasarkan rentang bulan yang dipilih.</div>
+                    </div>
+                  </div>
+                  <div class="annual-chart-legend" aria-label="Legend">
+                    <span><i class="legend-dot blue"></i>Anggaran</span>
+                    <span><i class="legend-dot green"></i>Realisasi</span>
+                  </div>
+                </div>
+                <div class="annual-chart-box"><canvas id="annualBudgetChart"></canvas></div>
+              </div>
+              <div class="annual-card annual-span-5 annual-chart-card">
+                <div class="annual-chart-head">
+                  <div class="annual-chart-title-wrap">
+                    <div class="annual-chart-icon pink"><i class="fa-solid fa-chart-line"></i></div>
+                    <div>
+                      <div class="annual-card-title">Tren Tingkat Realisasi</div>
+                      <div class="annual-card-sub">Persentase realisasi terhadap anggaran setiap tahun.</div>
+                    </div>
+                  </div>
+                  <div class="annual-chart-legend" aria-label="Legend">
+                    <span><i class="legend-line pink"></i>% Realisasi</span>
+                  </div>
+                </div>
+                <div class="annual-chart-box"><canvas id="annualRealizationChart"></canvas></div>
+              </div>
+
+              <div class="annual-card annual-span-7 annual-chart-card">
+                <div class="annual-chart-head">
+                  <div class="annual-chart-title-wrap">
+                    <div class="annual-chart-icon purple"><i class="fa-solid fa-coins"></i></div>
+                    <div>
+                      <div class="annual-card-title">Efisiensi Pengadaan per Tahun</div>
+                      <div class="annual-card-sub">Efisiensi dihitung dari kolom EFISIENSI; bila kosong digunakan Anggaran − Realisasi.</div>
+                    </div>
+                  </div>
+                  <div class="annual-chart-legend" aria-label="Legend">
+                    <span><i class="legend-dot purple"></i>Efisiensi</span>
+                  </div>
+                </div>
+                <div class="annual-chart-box small"><canvas id="annualEfficiencyChart"></canvas></div>
+              </div>
+              <div class="annual-card annual-span-5 annual-chart-card">
+                <div class="annual-chart-head">
+                  <div class="annual-chart-title-wrap">
+                    <div class="annual-chart-icon orange"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div>
+                      <div class="annual-card-title">Volume Pengadaan Tahunan</div>
+                      <div class="annual-card-sub">Jumlah transaksi procurement per periode.</div>
+                    </div>
+                  </div>
+                  <div class="annual-chart-legend" aria-label="Legend">
+                    <span><i class="legend-dot orange"></i>Jumlah Pengadaan</span>
+                  </div>
+                </div>
+                <div class="annual-chart-box small"><canvas id="annualVolumeChart"></canvas></div>
+              </div>
+
+              <div class="annual-card annual-span-12 annual-table-print-section">
+                <div class="annual-card-title">Tabel Perbandingan Pengadaan Tahunan</div>
+                <div class="annual-card-sub">Format ringkas untuk bahan monitoring dan pelaporan manajemen.</div>
+                <div class="annual-table-wrap">
+                  <table class="annual-table">
+                    <thead><tr>
+                      <th>TAHUN</th><th>JUMLAH</th><th>ANGGARAN</th><th>DIAJUKAN</th><th>REALISASI</th><th>EFISIENSI</th><th>% REALISASI</th><th>% EFISIENSI</th>
+                    </tr></thead>
+                    <tbody id="annualComparisonBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="annual-card annual-span-12 annual-analysis-panel">
+                <div class="annual-card-title"><i class="fa-solid fa-magnifying-glass-chart mr-1 text-cyan-300"></i> Analisa Laporan Perbandingan Tahunan</div>
+                <div class="annual-analysis-grid">
+                  <div class="annual-analysis-item cyan">
+                    <div class="annual-analysis-label">TINGKAT REALISASI</div>
+                    <div id="annualAnalysisRealization" class="annual-analysis-value">0%</div>
+                    <div id="annualAnalysisRealizationText" class="annual-analysis-text">Belum ada data.</div>
+                  </div>
+                  <div class="annual-analysis-item purple">
+                    <div class="annual-analysis-label">TINGKAT EFISIENSI</div>
+                    <div id="annualAnalysisEfficiency" class="annual-analysis-value">0%</div>
+                    <div id="annualAnalysisEfficiencyText" class="annual-analysis-text">Belum ada data.</div>
+                  </div>
+                  <div class="annual-analysis-item green">
+                    <div class="annual-analysis-label">TAHUN REALISASI TERTINGGI</div>
+                    <div id="annualAnalysisBestYear" class="annual-analysis-value small">—</div>
+                    <div id="annualAnalysisBestYearText" class="annual-analysis-text">Belum ada data.</div>
+                  </div>
+                  <div class="annual-analysis-item orange">
+                    <div class="annual-analysis-label">VOLUME TERTINGGI</div>
+                    <div id="annualAnalysisVolumeYear" class="annual-analysis-value small">—</div>
+                    <div id="annualAnalysisVolumeText" class="annual-analysis-text">Belum ada data.</div>
+                  </div>
+                </div>
+
+                <div class="annual-analysis-section-title"><i class="fa-solid fa-chart-line mr-1"></i> Temuan Utama Periode Terpilih</div>
+                <div class="annual-insight-grid">
+                  <div class="annual-insight-card">
+                    <span class="annual-insight-icon cyan"><i class="fa-solid fa-wallet"></i></span>
+                    <div><strong>Perkembangan Anggaran</strong><p id="annualInsightBudget">Belum ada data untuk dianalisis.</p></div>
+                  </div>
+                  <div class="annual-insight-card">
+                    <span class="annual-insight-icon green"><i class="fa-solid fa-money-bill-trend-up"></i></span>
+                    <div><strong>Perkembangan Realisasi</strong><p id="annualInsightRealization">Belum ada data untuk dianalisis.</p></div>
+                  </div>
+                  <div class="annual-insight-card">
+                    <span class="annual-insight-icon purple"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                    <div><strong>Pengajuan PPA</strong><p id="annualInsightSubmission">Belum ada data untuk dianalisis.</p></div>
+                  </div>
+                  <div class="annual-insight-card">
+                    <span class="annual-insight-icon orange"><i class="fa-solid fa-piggy-bank"></i></span>
+                    <div><strong>Efisiensi Pengadaan</strong><p id="annualInsightEfficiency">Belum ada data untuk dianalisis.</p></div>
+                  </div>
+                </div>
+
+                <div class="annual-analysis-section-title"><i class="fa-solid fa-lightbulb mr-1"></i> Kesimpulan Manajerial</div>
+                <div id="annualAnalysisConclusion" class="annual-analysis-conclusion">Pilih periode dan tampilkan data untuk memperoleh kesimpulan otomatis.</div>
+              </div>
+            </div>
+            </div><!-- /annualPrintArea -->
+          </div>
+        </section>
+
+        <!-- ================= PENGATURAN PAGE ================= -->
+        <section id="pengaturan" class="page-section">
+          <div class="mb-5">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-cyan-400"><i class="fa-solid fa-sliders"></i></span>
+                  <h2 class="text-xl font-bold text-white">Pengaturan Aplikasi</h2>
+                  <span class="settings-badge"><i class="fa-solid fa-circle-check"></i> Sistem Aktif</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">
+                  Atur tampilan, keamanan, database, dan preferensi aplikasi procurement.
+                </p>
+              </div>
+              <button onclick="saveAllSettings()" class="settings-action green">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+
+            <!-- TAMPILAN -->
+            <div class="settings-card span-7">
+              <div class="settings-head">
+                <div>
+                  <div class="settings-title">Tampilan & Visual</div>
+                  <div class="settings-subtitle">Pengaturan visual dashboard dan tabel</div>
+                </div>
+                <div class="settings-icon"><i class="fa-solid fa-palette"></i></div>
+              </div>
+              <div class="settings-body">
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Efek Neon</div>
+                    <div class="setting-help">Aktifkan efek glow pada panel, tombol, dan elemen aplikasi.</div>
+                  </div>
+                  <label class="neon-switch">
+                    <input id="settingNeon" type="checkbox" checked onchange="previewSettings()">
+                    <span></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Animasi Grafik</div>
+                    <div class="setting-help">Animasi saat grafik Dashboard dirender ulang.</div>
+                  </div>
+                  <label class="neon-switch">
+                    <input id="settingAnimation" type="checkbox" checked onchange="previewSettings()">
+                    <span></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Tabel Ringkas</div>
+                    <div class="setting-help">Mengurangi tinggi baris pada Data Procurement agar lebih banyak data terlihat.</div>
+                  </div>
+                  <label class="neon-switch">
+                    <input id="settingCompactTable" type="checkbox" onchange="previewSettings()">
+                    <span></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Periode Dashboard Default</div>
+                    <div class="setting-help">Periode yang dipakai ketika halaman Dashboard dibuka ulang.</div>
+                  </div>
+                  <select id="settingDefaultPeriod" class="settings-select">
+                    <option value="">Semua Periode</option>
+                    <option value="2024/2025">2024/2025</option>
+                    <option value="2025/2026">2025/2026</option>
+                    <option value="2026/2027">2026/2027</option>
+                    <option value="2027/2028">2027/2028</option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- KEAMANAN -->
+            <div class="settings-card span-5">
+              <div class="settings-head">
+                <div>
+                  <div class="settings-title">Keamanan & Konfirmasi</div>
+                  <div class="settings-subtitle">Perlindungan tindakan penting</div>
+                </div>
+                <div class="settings-icon" style="color:#D85CFF;border-color:rgba(255,60,172,.35);background:rgba(255,60,172,.08)">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+              </div>
+              <div class="settings-body">
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Konfirmasi Hapus</div>
+                    <div class="setting-help">Tampilkan konfirmasi sebelum data dihapus.</div>
+                  </div>
+                  <label class="neon-switch">
+                    <input id="settingConfirmDelete" type="checkbox" checked>
+                    <span></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Konfirmasi Logout</div>
+                    <div class="setting-help">Minta konfirmasi sebelum keluar dari aplikasi.</div>
+                  </div>
+                  <label class="neon-switch">
+                    <input id="settingConfirmLogout" type="checkbox" checked>
+                    <span></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Sesi Login</div>
+                    <div class="setting-help">Status sesi login browser saat ini.</div>
+                  </div>
+                  <span class="settings-badge"><i class="fa-solid fa-lock"></i> Aktif</span>
+                </div>
+
+                <button onclick="clearLocalSettings()" class="settings-action red w-full mt-3">
+                  <i class="fa-solid fa-rotate-left"></i> Kembalikan Pengaturan Default
+                </button>
+
+              </div>
+            </div>
+
+            <!-- DATABASE -->
+            <div class="settings-card span-7">
+              <div class="settings-head">
+                <div>
+                  <div class="settings-title">Database Procurement</div>
+                  <div class="settings-subtitle">Ringkasan data yang sedang dimuat dari Apps Script</div>
+                </div>
+                <div class="settings-icon" style="color:#00e6b8;border-color:rgba(0,230,184,.35);background:rgba(0,230,184,.08)">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+              </div>
+              <div class="settings-body">
+                <div class="settings-stat-grid mb-4">
+                  <div class="settings-stat">
+                    <div id="settingTotalData" class="value">0</div>
+                    <div class="label">TOTAL DATA</div>
+                  </div>
+                  <div class="settings-stat">
+                    <div id="settingTotalVendor" class="value">0</div>
+                    <div class="label">VENDOR UNIK</div>
+                  </div>
+                  <div class="settings-stat">
+                    <div id="settingTotalBidang" class="value">0</div>
+                    <div class="label">BIDANG</div>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Status koneksi data</div>
+                    <div class="setting-help">Data berasal dari fungsi <b>getProcurementData()</b> pada Apps Script.</div>
+                  </div>
+                  <span id="settingDbStatus" class="settings-badge">
+                    <i class="fa-solid fa-circle"></i> Terhubung
+                  </span>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Data terakhir dimuat</div>
+                    <div id="settingLastLoad" class="setting-help">Belum ada pemuatan data.</div>
+                  </div>
+                  <button onclick="refreshFromSettings()" class="settings-action">
+                    <i class="fa-solid fa-rotate"></i> Refresh Data
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MASTER DATA -->
+            <div class="settings-card span-5">
+              <div class="settings-head">
+                <div>
+                  <div class="settings-title">Master Data</div>
+                  <div class="settings-subtitle">Nilai yang digunakan oleh filter aplikasi</div>
+                </div>
+                <div class="settings-icon" style="color:#7B61FF;border-color:rgba(155,92,255,.35);background:rgba(155,92,255,.08)">
+                  <i class="fa-solid fa-list-check"></i>
+                </div>
+              </div>
+              <div class="settings-body">
+                <div class="settings-master-list">
+                  <div class="settings-master-item"><strong>Bidang</strong><span>4 pilihan utama</span></div>
+                  <div class="settings-master-item"><strong>Periode Tahun</strong><span>2024/2025 – 2027/2028</span></div>
+                  <div class="settings-master-item"><strong>Status Pekerjaan</strong><span>DONE / PROGRES / PENDING</span></div>
+                  <div class="settings-master-item"><strong>Status Pencairan</strong><span>CAIR TAGIHAN / PROSES</span></div>
+                  <div class="settings-master-item"><strong>Bagian</strong><span id="settingBagianCount">0 pilihan</span></div>
+                  <div class="settings-master-item"><strong>Keterangan</strong><span>Diambil dari database</span></div>
+                </div>
+                <div class="mt-4 text-[9px] text-slate-500 leading-relaxed">
+                  Master data di atas mengikuti konfigurasi yang sudah ada pada HTML dan data procurement.
+                  Perubahan struktur master/database tetap dilakukan pada sumber Apps Script agar aman.
+                </div>
+              </div>
+            </div>
+
+            <!-- SISTEM -->
+            <div class="settings-card span-12">
+              <div class="settings-head">
+                <div>
+                  <div class="settings-title">Sistem & Informasi Aplikasi</div>
+                  <div class="settings-subtitle">Informasi singkat aplikasi</div>
+                </div>
+                <div class="settings-icon"><i class="fa-solid fa-circle-info"></i></div>
+              </div>
+              <div class="settings-body">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <div class="text-[9px] text-slate-500 uppercase">Nama Aplikasi</div>
+                    <div class="text-sm text-white font-bold mt-1">LAPORAN PROCUREMENT</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] text-slate-500 uppercase">Unit</div>
+                    <div class="text-sm text-emerald-400 font-bold mt-1">DIREKTORAT PENDIDIKAN & UNIT PENDIDIKAN</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] text-slate-500 uppercase">Versi</div>
+                    <div class="text-sm text-cyan-400 font-bold mt-1">Neon Procurement Dashboard</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div id="settingsToast" class="settings-toast">
+            <i class="fa-solid fa-check mr-1"></i><span>Pengaturan tersimpan</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL FORM INPUT / EDIT DATA ================= -->
+  <div id="modalForm" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card max-w-3xl w-full rounded-2xl shadow-2xl border border-slate-700 p-6 my-8 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+        <h3 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-file-circle-plus text-emerald-400"></i>
+          Form Input Data Pengadaan
+        </h3>
+        <button onclick="closeModalForm()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="procurementForm" onsubmit="handleSaveRecord(event)" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <input type="hidden" id="formRowIndex" value="" />
+        <input type="hidden" id="formId" value="" />
+        <input type="hidden" id="formNo" value="" />
+
+        <!-- LEVEL -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">
+            Level <span class="text-red-400">*</span>
+          </label>
+          <select id="formLevel" onchange="updateLevelDependentFields()" class="w-full glass-input px-3 py-2 rounded-xl" required>
+            <option value="">-- Pilih Level --</option>
+            <option value="DIREKTORAT PENDIDIKAN">DIREKTORAT PENDIDIKAN</option>
+            <option value="YAYASAN">YAYASAN</option>
+          </select>
+        </div>
+
+        <!-- Sub Bagian -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Sub Bagian</label>
+          <input type="text" id="formSubBagian" value="PENGADAAN" class="w-full glass-input px-3 py-2 rounded-xl" required />
+        </div>
+
+        <!-- Budget / Non-Budget -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Budget / Non Budget</label>
+          <select id="formBudget" class="w-full glass-input px-3 py-2 rounded-xl">
+            <option value="BUDGET">BUDGET</option>
+            <option value="NON BUDGET">NON BUDGET</option>
+          </select>
+        </div>
+
+        <!-- Bidang Dropdown -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Bidang <span class="text-red-400">*</span></label>
+          <select id="formBidang" onchange="updateBagianOptions()" class="w-full glass-input px-3 py-2 rounded-xl" required>
+            <option value="">-- Pilih Level Terlebih Dahulu --</option>
+          </select>
+        </div>
+
+        <!-- Bagian Dropdown -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Bagian <span class="text-red-400">*</span></label>
+          <select id="formBagian" class="w-full glass-input px-3 py-2 rounded-xl" required>
+            <option value="">-- Pilih Bagian --</option>
+          </select>
+        </div>
+
+        <!-- Timeline Bulan -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Timeline Bulan</label>
+          <select id="formTimeline" class="w-full glass-input px-3 py-2 rounded-xl">
+            <option value="JANUARI">JANUARI</option>
+            <option value="FEBUARI">FEBUARI</option>
+            <option value="MARET">MARET</option>
+            <option value="APRIL">APRIL</option>
+            <option value="MEI">MEI</option>
+            <option value="JUNI">JUNI</option>
+            <option value="JULI">JULI</option>
+            <option value="AGUSTUS">AGUSTUS</option>
+            <option value="SEPTEMBER">SEPTEMBER</option>
+            <option value="OKTOBER">OKTOBER</option>
+            <option value="NOVEMBER">NOVEMBER</option>
+            <option value="DESEMBER">DESEMBER</option>
+          </select>
+        </div>
+
+        <!-- Rencana Anggaran Kerja -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Rencana Anggaran Kerja</label>
+          <input type="text" id="formRencana" placeholder="Contoh: BUKU, AC, SERAGAM" class="w-full glass-input px-3 py-2 rounded-xl" required />
+        </div>
+
+        <!-- Nominal Anggaran -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Nominal Anggaran (Rp)</label>
+          <input type="number" id="formNominalAnggaran" min="0" placeholder="0" class="w-full glass-input px-5 py-4 rounded-xl" required />
+        </div>
+
+        <!-- Tanggal PPA -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Tanggal PPA</label>
+          <input type="date" id="formTanggalPPA" class="w-full glass-input px-3 py-2 rounded-xl" />
+        </div>
+
+        <!-- Nominal Diajukan (PPA) -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Nominal Diajukan PPA (Rp)</label>
+          <input type="number" id="formNominalDiajukan" min="0" placeholder="0" class="w-full glass-input px-3 py-2 rounded-xl" required />
+        </div>
+
+        <!-- Realisasi -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Realisasi (Rp)</label>
+          <input type="number" id="formRealisasi" min="0" placeholder="0" class="w-full glass-input px-3 py-2 rounded-xl" required />
+        </div>
+
+        <!-- Status Pekerjaan -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Status Pekerjaan</label>
+          <select id="formStatusPekerjaan" class="w-full glass-input px-3 py-2 rounded-xl">
+            <option value="DONE">DONE</option>
+            <option value="PROGRES">PROGRES</option>
+            <option value="PROSES PENCAIRAN HARGA">PROSES PENCAIRAN HARGA</option>
+            <option value="PENDING">PENDING</option>
+          </select>
+        </div>
+
+        <!-- Tgl Selesai Pekerjaan -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Tgl Selesai Pekerjaan</label>
+          <input type="date" id="formTglSelesaiWork" class="w-full glass-input px-3 py-2 rounded-xl" />
+        </div>
+
+        <!-- Status Pencairan Keuangan -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Status Pencairan Dari Keu</label>
+          <select id="formStatusPencairan" class="w-full glass-input px-3 py-2 rounded-xl">
+            <option value="CAIR TAGIHAN">CAIR TAGIHAN</option>
+            <option value="PROSES">PROSES</option>
+          </select>
+        </div>
+
+        <!-- Tanggal Pencairan Keuangan -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Tanggal Pencairan Dari Keu</label>
+          <input type="date" id="formTanggalPencairan" class="w-full glass-input px-3 py-2 rounded-xl" />
+        </div>
+
+        <!-- Link Berkas PDF Google Drive -->
+        <div class="md:col-span-2">
+          <label class="block font-semibold text-slate-300 mb-1">Link Berkas PDF (Google Drive)</label>
+          <input type="url" id="formLinkPDF" placeholder="https://drive.google.com/file/d/..." class="w-full glass-input px-3 py-2 rounded-xl text-emerald-300" />
+        </div>
+
+        <!-- Vendor -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Nama Vendor</label>
+          <input type="text" id="formVendor" placeholder="Contoh: KOPASANA" class="w-full glass-input px-3 py-2 rounded-xl" />
+        </div>
+
+        <!-- Database status -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Database</label>
+          <select id="formDatabase" class="w-full glass-input px-3 py-2 rounded-xl">
+            <option value="PENDING">PENDING</option>
+            <option value="DONE">DONE</option>
+          </select>
+        </div>
+
+        <!-- Kategori -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">
+            Kategori <span class="text-red-400">*</span>
+          </label>
+          <select id="formKategori" class="w-full glass-input px-3 py-2 rounded-xl" required>
+            <option value="">-- Pilih Level Terlebih Dahulu --</option>
+          </select>
+        </div>
+
+        <!-- Jenis Pengadaan -->
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Jenis Pengadaan</label>
+          <select id="formJenisPengadaan" class="w-full glass-input px-3 py-2 rounded-xl">
+            <option value="PENYEDIA">PENYEDIA</option>
+            <option value="SWAKELOLA">SWAKELOLA</option>
+          </select>
+        </div>
+
+    <!-- Periode Tahun -->
+    <div>
+  <label class="block font-semibold text-slate-300 mb-1">
+    Periode Thn
+  </label>
+
+  <select
+    id="formPeriodeThn"
+    class="w-full glass-input px-3 py-2 rounded-xl"
+    required
+    disabled
+  >
+    <option value="">-- Pilih Level Terlebih Dahulu --</option>
+  </select>
+</div>    
+
+
+<!-- Keterangan -->
+<div>
+  <label class="block font-semibold text-slate-300 mb-1">
+    Keterangan
+  </label>
+
+  <input
+    type="text"
+    id="formKeterangan"
+    class="w-full glass-input px-3 py-2 rounded-xl"
+    placeholder="Masukkan keterangan"
+  >
+</div>
+
+        <!-- Submit Buttons -->
+        <div class="md:col-span-2 flex justify-end gap-3 pt-4 border-t border-slate-700">
+          <button type="button" onclick="closeModalForm()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Batal</button>
+          <button type="submit" id="btnSaveForm" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold shadow-lg shadow-emerald-600/30">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= CLIENT SCRIPT ================= -->
+  
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+  
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+<!-- ===== PROFILE EDITOR ===== -->
+<div id="profileEditorBackdrop" class="profile-editor-backdrop" onclick="closeProfileEditor(event)">
+  <div class="profile-editor" onclick="event.stopPropagation()">
+    <div class="profile-editor-head">
+      <div class="profile-editor-title"><i class="fa-solid fa-user-gear" style="color:#22d3ee;margin-right:7px"></i>Profil Pengguna</div>
+      <button type="button" class="profile-editor-close" onclick="closeProfileEditor()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="profile-editor-body">
+      <div class="profile-preview">
+        <div class="profile-preview-avatar" id="profilePreviewAvatar">
+          <img id="profilePreviewImage" alt="Preview foto profil">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div>
+          <div id="profilePreviewName" style="color:#f8fafc;font-size:13px;font-weight:900">Fadhil</div>
+          <button type="button" class="profile-upload-btn" style="margin-top:8px" onclick="document.getElementById('profilePhotoInput').click()">
+            <i class="fa-solid fa-camera"></i> Pilih Foto
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-field">
+        <label for="profileRoleInput">Jabatan</label>
+        <input id="profileRoleInput" type="text" maxlength="60" placeholder="Contoh: Staff Procurement">
+      </div>
+
+      <div class="profile-editor-actions">
+        <button type="button" class="profile-cancel" onclick="closeProfileEditor()">Batal</button>
+        <button type="button" class="profile-save" onclick="saveProfileSettings()"><i class="fa-solid fa-check"></i> Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+  <script src="assets/js/app.js"></script>
 </body>
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
 </html>
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
+
+
+<!-- Styles/scripts dipindahkan ke assets/css/style.css dan assets/js/app.js -->
+
