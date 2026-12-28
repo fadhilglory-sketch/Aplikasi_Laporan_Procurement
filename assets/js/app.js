@@ -7218,13 +7218,17 @@ function renderChartRealisasiBulanan() {
       if (!canvas || typeof Chart === "undefined") return;
 
       // =====================================================
-      // TREN BY MONTH & YEAR — MODEL AREA SMOOTH SEPERTI REFERENSI KEDUA
-      // Urutan tahun ajaran: JULI -> JUNI
+      // Pendidikan mengikuti tahun ajaran; Yayasan dan Waqaf mengikuti tahun kalender.
       // Data: PERIODE_THN + TIMELINE + REALISASI
       // =====================================================
-      const monthNames = [
+      const selectedLevel = String(document.getElementById("filterLevel")?.value || "").trim().toUpperCase();
+      const isEducationLevel = selectedLevel === "DIREKTORAT PENDIDIKAN";
+      const monthNames = isEducationLevel ? [
         "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
         "Jan", "Feb", "Mar", "Apr", "Mei", "Jun"
+      ] : [
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
       ];
 
       const monthAliases = {
@@ -7278,22 +7282,30 @@ function renderChartRealisasiBulanan() {
 
         if (!dataByPeriod[period]) dataByPeriod[period] = Array(12).fill(0);
 
-        const academicMonthIndex = (monthIndex + 6) % 12;
-        dataByPeriod[period][academicMonthIndex] += Number(row.REALISASI) || 0;
+        const displayMonthIndex = isEducationLevel ? (monthIndex + 6) % 12 : monthIndex;
+        dataByPeriod[period][displayMonthIndex] += Number(row.REALISASI) || 0;
       });
 
       const periods = Object.keys(dataByPeriod).sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true })
       );
+      const note = document.getElementById("trendChartNote");
+      if (note) {
+        const cycle = isEducationLevel ? "Juli–Juni" : "Januari–Desember";
+        const cycleDescription = isEducationLevel
+          ? "Siklus tahun ajaran Direktorat Pendidikan: Juli sampai Juni."
+          : "Siklus tahun kalender Yayasan dan Direktorat Pengelola Waqaf Produktif: Januari sampai Desember.";
+        const noteText = note.querySelector("span");
+        if (noteText) noteText.textContent = `Siklus ${cycle}. Tren realisasi pengadaan ditampilkan per bulan.`;
+        note.setAttribute("aria-label", cycleDescription);
+      }
 
       if (chartRealisasiBulanan) {
         chartRealisasiBulanan.destroy();
         chartRealisasiBulanan = null;
       }
 
-      // Setiap periode menjadi lapisan area transparan.
-      // Titik data tidak memakai lingkaran lagi; titiknya digambar sebagai
-      // ikon keranjang secara permanen melalui plugin trendCartPointsPlugin.
+      // Setiap periode menjadi garis realisasi dengan area transparan.
       const datasets = periods.map((period, index) => {
         const color = periodColors[period] || fallbackColors[index % fallbackColors.length];
 
@@ -7317,11 +7329,11 @@ function renderChartRealisasiBulanan() {
           fill: true,
           tension: 0.48,
           cubicInterpolationMode: "monotone",
-          pointRadius: 0,
-          pointHoverRadius: 3.5,
+          pointRadius: 4,
+          pointHoverRadius: 6,
           pointBackgroundColor: "#FFFFFF",
           pointBorderColor: color,
-          pointBorderWidth: 1.5,
+          pointBorderWidth: 2,
           pointHoverBackgroundColor: "#FFFFFF",
           pointHoverBorderColor: color,
           pointHoverBorderWidth: 2,
@@ -7331,78 +7343,6 @@ function renderChartRealisasiBulanan() {
           order: index
         };
       });
-
-      // Ikon keranjang permanen pada setiap titik data.
-      // Ikon digambar langsung di canvas sehingga selalu terlihat tanpa hover.
-      const trendCartPointsPlugin = {
-        id: "trendCartPointsDashboard",
-        afterDatasetsDraw(chart) {
-          const ctx = chart.ctx;
-          chart.data.datasets.forEach((dataset, datasetIndex) => {
-            const meta = chart.getDatasetMeta(datasetIndex);
-            if (!meta || meta.hidden) return;
-
-            const color = dataset.borderColor || "#26C9E8";
-            meta.data.forEach((point, pointIndex) => {
-              const value = dataset.data[pointIndex];
-              if (value === null || value === undefined || !Number.isFinite(Number(value))) return;
-
-              const x = point.x;
-              const y = point.y;
-              const w = 13;
-              const h = 10;
-
-              ctx.save();
-              ctx.translate(x, y);
-              ctx.lineWidth = 1.7;
-              ctx.lineCap = "round";
-              ctx.lineJoin = "round";
-              ctx.strokeStyle = "#FFFFFF";
-              ctx.fillStyle = color;
-
-              // handle
-              ctx.beginPath();
-              ctx.moveTo(-7, -6);
-              ctx.lineTo(-4, -6);
-              ctx.lineTo(-2.5, -3);
-              ctx.lineTo(7, -3);
-              ctx.stroke();
-
-              // basket
-              ctx.beginPath();
-              ctx.moveTo(-3, -3);
-              ctx.lineTo(7, -3);
-              ctx.lineTo(5, 5);
-              ctx.lineTo(-1, 5);
-              ctx.closePath();
-              ctx.fill();
-              ctx.stroke();
-
-              // wheels
-              ctx.fillStyle = "#FFFFFF";
-              ctx.beginPath();
-              ctx.arc(0.5, 8, 1.5, 0, Math.PI * 2);
-              ctx.arc(5, 8, 1.5, 0, Math.PI * 2);
-              ctx.fill();
-
-              // subtle glow
-              ctx.shadowColor = color;
-              ctx.shadowBlur = 7;
-              ctx.strokeStyle = color;
-              ctx.globalAlpha = 0.8;
-              ctx.beginPath();
-              ctx.moveTo(-3, -3);
-              ctx.lineTo(7, -3);
-              ctx.lineTo(5, 5);
-              ctx.lineTo(-1, 5);
-              ctx.closePath();
-              ctx.stroke();
-
-              ctx.restore();
-            });
-          });
-        }
-      };
 
       // Glow halus pada garis, tanpa membuat area terlalu menyala.
       const trendGlowPlugin = {
@@ -7426,7 +7366,7 @@ function renderChartRealisasiBulanan() {
       chartRealisasiBulanan = new Chart(canvas, {
         type: "line",
         data: { labels: monthNames, datasets },
-        plugins: [trendGlowPlugin, trendCartPointsPlugin],
+        plugins: [trendGlowPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
@@ -7434,12 +7374,25 @@ function renderChartRealisasiBulanan() {
           interaction: { intersect: false, mode: "index" },
           layout: { padding: { top: 10, right: 8, bottom: 2, left: 4 } },
           plugins: {
-            legend: { display: false },
+            legend: {
+              display: true,
+              position: "top",
+              align: "start",
+              labels: {
+                color: "#D7E9FF",
+                usePointStyle: true,
+                pointStyle: "circle",
+                boxWidth: 8,
+                boxHeight: 8,
+                padding: 16,
+                font: { size: 10, weight: "600" }
+              }
+            },
             tooltip: {
-              backgroundColor: "rgba(18, 7, 31, 0.97)",
+              backgroundColor: "rgba(3, 18, 48, 0.97)",
               titleColor: "#FFFFFF",
-              bodyColor: "#F3E8FF",
-              borderColor: "rgba(155,92,255,.55)",
+              bodyColor: "#D7E9FF",
+              borderColor: "rgba(38,160,255,.55)",
               borderWidth: 1,
               padding: 10,
               displayColors: true,
@@ -7454,19 +7407,19 @@ function renderChartRealisasiBulanan() {
           scales: {
             x: {
               offset: false,
-              ticks: { color: "rgba(236,209,245,.72)", font: { size: 9, weight: "600" }, padding: 5 },
-              grid: { color: "rgba(190,115,220,.12)", lineWidth: 1, borderDash: [2, 4] },
+              ticks: { color: "rgba(215,233,255,.82)", font: { size: 10, weight: "600" }, padding: 5 },
+              grid: { color: "rgba(77,158,255,.15)", lineWidth: 1 },
               border: { display: false }
             },
             y: {
               beginAtZero: true,
               ticks: {
-                color: "rgba(236,209,245,.55)",
-                font: { size: 8 },
+                color: "rgba(215,233,255,.68)",
+                font: { size: 9 },
                 padding: 5,
                 callback: function(value) { return formatRupiahSingkat(value); }
               },
-              grid: { color: "rgba(190,115,220,.10)", lineWidth: 1, borderDash: [2, 4] },
+              grid: { color: "rgba(77,158,255,.16)", lineWidth: 1, borderDash: [3, 3] },
               border: { display: false }
             }
           }

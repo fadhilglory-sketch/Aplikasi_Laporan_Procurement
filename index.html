@@ -651,11 +651,21 @@
     <!-- TREN BY MONTH & YEAR: BLOK LEBAR PERTAMA -->
     <div class="dash-card trend-full-card">
       <div class="dash-card-title">
-        <i class="fa-solid fa-chart-line"></i>
-        <div class="trend-title-wrap"><span>TREN BY MONTH &amp; YEAR</span></div>
-        <div class="trend-chart-filter"><label for="trendDashboardYearFilter">Tahun</label><select id="trendDashboardYearFilter" onchange="renderChartRealisasiBulanan()"><option value="">Semua Tahun</option></select></div>
+        <span class="trend-title-icon"><i class="fa-solid fa-chart-line"></i></span>
+        <div class="trend-title-wrap">
+          <span>TREN BY MONTH &amp; YEAR</span>
+          <small>Perkembangan realisasi pengadaan sepanjang tahun</small>
+        </div>
+        <div class="trend-chart-filter">
+          <label for="trendDashboardYearFilter">Tahun</label>
+          <select id="trendDashboardYearFilter" onchange="renderChartRealisasiBulanan()"><option value="">Semua Tahun</option></select>
+        </div>
       </div>
       <div class="trend-full-chart"><canvas id="chartRealisasiBulanan"></canvas></div>
+      <div id="trendChartNote" class="trend-chart-note">
+        <i class="fa-regular fa-lightbulb"></i>
+        <span>Tren realisasi pengadaan ditampilkan per bulan.</span>
+      </div>
     </div>
 
     <!-- PENGADAAN TERBARU: BLOK LEBAR KEDUA, DI BAWAH TREND -->
