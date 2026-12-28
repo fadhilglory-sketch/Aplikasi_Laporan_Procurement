@@ -466,12 +466,15 @@
       <b>FILTER DATA:</b>
     </div>
 
+    <select id="filterLevel" onchange="onDashboardLevelChange()" class="dash-select">
+      <option value="">-- Semua Level --</option>
+      <option value="DIREKTORAT PENDIDIKAN">DIREKTORAT PENDIDIKAN</option>
+      <option value="DIREKTORAT PENGELOLA WAQAF PRODUKTIF">DIREKTORAT PENGELOLA WAQAF PRODUKTIF</option>
+      <option value="YAYASAN">YAYASAN</option>
+    </select>
+
     <select id="filterBidang" onchange="applyDashboardFilters()" class="dash-select">
       <option value="">-- Semua Bidang --</option>
-      <option value="PENDIDIKAN">PENDIDIKAN</option>
-      <option value="SEKRETARIAT PENDIDIKAN">SEKRETARIAT PENDIDIKAN</option>
-      <option value="BIDANG PENGEMBANGAN PENDIDIKAN">BIDANG PENGEMBANGAN PENDIDIKAN</option>
-      <option value="KEUANGAN PENDIDIKAN">KEUANGAN PENDIDIKAN</option>
     </select>
 
     <select id="filterBagian" onchange="applyDashboardFilters()" class="dash-select">
@@ -495,10 +498,6 @@
 
     <select id="filterPeriodeThn" onchange="applyDashboardFilters()" class="dash-select">
       <option value="">-- Semua Periode Thn --</option>
-      <option value="2024/2025">2024/2025</option>
-      <option value="2025/2026">2025/2026</option>
-      <option value="2026/2027">2026/2027</option>
-      <option value="2027/2028">2027/2028</option>
     </select>
 
     <select id="filterKeterangan" onchange="applyDashboardFilters()" class="dash-select">
