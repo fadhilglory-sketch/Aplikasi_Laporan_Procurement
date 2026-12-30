@@ -94,6 +94,7 @@ function getProcurementApiToken() {
 
     // DATA KHUSUS DATA PROCUREMENT
     let procurementFilteredData = [];
+    const procurementFilterSelections = Object.create(null);
 
     // Mapping Level -> Bidang -> Bagian
 
@@ -209,7 +210,7 @@ function getProcurementApiToken() {
       }
       populateDashboardFilterOptions();
       populateDataProcurementBagianOptions();
-      populateDataProcurementLevelOptions();
+      populateDataProcurementFilters();
       applyStoredSettings();
       updateSettingsDatabaseInfo();
       document.addEventListener("click", event => {
@@ -227,6 +228,21 @@ function getProcurementApiToken() {
           menu.hidden = true;
         });
         document.querySelectorAll(".dashboard-filter-trigger").forEach(trigger => {
+          trigger.setAttribute("aria-expanded", "false");
+        });
+        document.querySelectorAll(".procurement-filter-menu").forEach(menu => {
+          menu.hidden = true;
+        });
+        document.querySelectorAll(".procurement-filter-trigger").forEach(trigger => {
+          trigger.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.addEventListener("click", event => {
+        if (event.target.closest(".procurement-multi-filter")) return;
+        document.querySelectorAll(".procurement-filter-menu").forEach(menu => {
+          menu.hidden = true;
+        });
+        document.querySelectorAll(".procurement-filter-trigger").forEach(trigger => {
           trigger.setAttribute("aria-expanded", "false");
         });
       });
@@ -3485,7 +3501,7 @@ function getProcurementApiToken() {
           rawData = Array.isArray(data) ? data : [];
 
           // Refresh opsi Level setelah data terbaru masuk.
-          populateDataProcurementLevelOptions();
+          populateDataProcurementFilters();
 
           // Dashboard dan Data Procurement menggunakan dataset filter
           // masing-masing. Keduanya wajib dijalankan setelah data masuk.
@@ -4193,10 +4209,11 @@ function getProcurementApiToken() {
     function applyProcurementFilters() {
       const el = id => document.getElementById(id);
 
-      const fBidang = el("dataFilterBidang")?.value || "";
-      const fPeriode = el("dataFilterPeriodeThn")?.value || "";
-      const fBagian = el("dataFilterBagian")?.value || "";
-      const fLevel = el("dataFilterLevel")?.value || "";
+      populateDataProcurementFilters();
+      const fBidang = getProcurementFilterValues("dataFilterBidang");
+      const fPeriode = getProcurementFilterValues("dataFilterPeriodeThn");
+      const fBagian = getProcurementFilterValues("dataFilterBagian");
+      const fLevel = getProcurementFilterValues("dataFilterLevel");
       const search = (el("searchTable")?.value || "").toLowerCase().trim();
 
       // MULTI-KRITERIA SEARCH:
@@ -4209,19 +4226,18 @@ function getProcurementApiToken() {
         .filter(Boolean);
 
       procurementFilteredData = rawData.filter(item => {
-        const matchBidang =
-          !fBidang || String(item.BIDANG || "").trim() === fBidang;
-
-        const matchPeriode =
-          !fPeriode ||
-          String(item.PERIODE_THN || "").trim() === fPeriode;
-
-        const matchBagian =
-          !fBagian || String(item.BAGIAN || "").trim() === fBagian;
-
-        const matchLevel =
-          !fLevel ||
-          String(item.LEVEL || "").trim().toUpperCase() === fLevel.toUpperCase();
+        const matches = (selected, value, caseInsensitive = false) => {
+          if (!selected.length) return true;
+          const normalized = String(value || "").trim();
+          return selected.some(option => caseInsensitive
+            ? option.toUpperCase() === normalized.toUpperCase()
+            : option === normalized);
+        };
+        const matchLevel = !fLevel.length || fLevel.some(level =>
+          level.toUpperCase() === "YAYASAN"
+            ? isYayasanRecord(item)
+            : String(item.LEVEL || "").trim().toUpperCase() === level.toUpperCase()
+        );
 
         // GLOBAL SEARCH:
         // Mencari kata yang diketik pada SEMUA FIELD/KOLOM
@@ -4253,9 +4269,9 @@ function getProcurementApiToken() {
           searchTerms.some(term => textSearch.includes(term));
 
         return (
-          matchBidang &&
-          matchPeriode &&
-          matchBagian &&
+          matches(fBidang, item.BIDANG) &&
+          matches(fPeriode, item.PERIODE_THN) &&
+          matches(fBagian, item.BAGIAN) &&
           matchLevel &&
           matchSearch
         );
@@ -4299,133 +4315,151 @@ function getProcurementApiToken() {
     }
 
     function resetProcurementFilters() {
-      [
-        "dataFilterBidang",
-        "dataFilterPeriodeThn",
-        "dataFilterBagian",
-        "dataFilterLevel",
-        "searchTable"
-      ].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-      });
-
-      populateDataProcurementPeriodOptions();
+      ["dataFilterBidang", "dataFilterPeriodeThn", "dataFilterBagian", "dataFilterLevel"]
+        .forEach(id => setProcurementFilterValues(id, []));
+      const search = document.getElementById("searchTable");
+      if (search) search.value = "";
+      populateDataProcurementFilters();
       applyProcurementFilters();
     }
 
-    // Mengisi opsi Filter Level berdasarkan LEVEL yang benar-benar ada di data.
-    // Opsi default tetap tersedia agar data existing tidak berubah/hilang.
-    function populateDataProcurementLevelOptions() {
-      const select = document.getElementById("dataFilterLevel");
+    function getProcurementFilterValues(id) {
+      const select = document.getElementById(id);
+      if (!select || !select.options.length) return procurementFilterSelections[id] || [];
+      const selected = [...select.options].filter(option => option.selected).map(option => option.value);
+      procurementFilterSelections[id] = selected;
+      return selected;
+    }
+
+    function setProcurementFilterValues(id, values) {
+      procurementFilterSelections[id] = [...new Set(values || [])];
+      const select = document.getElementById(id);
+      if (select) {
+        [...select.options].forEach(option => {
+          option.selected = procurementFilterSelections[id].includes(option.value);
+        });
+      }
+      updateProcurementFilterTrigger(id);
+    }
+
+    function updateProcurementFilterTrigger(id) {
+      const select = document.getElementById(id);
+      const trigger = document.getElementById(`${id}Trigger`);
+      if (!select || !trigger) return;
+      const selected = [...select.options].filter(option => option.selected);
+      const label = trigger.querySelector("span");
+      if (!label) return;
+      label.textContent = selected.length === 0
+        ? trigger.dataset.placeholder || "Semua"
+        : selected.length === 1
+          ? selected[0].textContent
+          : `${selected.length} dipilih`;
+      trigger.classList.toggle("has-selection", selected.length > 0);
+    }
+
+    function setProcurementFilterOptions(id, label, values, currentValues) {
+      const select = document.getElementById(id);
       if (!select) return;
+      const selectedValues = (currentValues || []).filter(value => values.includes(value));
+      select.innerHTML = "";
+      values.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        option.selected = selectedValues.includes(value);
+        select.appendChild(option);
+      });
+      procurementFilterSelections[id] = selectedValues;
 
-      const currentValue = select.value || "";
-      const levels = new Set(["DIREKTORAT PENDIDIKAN", "YAYASAN"]);
+      const menu = document.getElementById(`${id}Menu`);
+      if (menu) {
+        menu.innerHTML = values.length
+          ? values.map(value => {
+              const safeValue = escapeDashboardHtml(value);
+              const checked = selectedValues.includes(value) ? " checked" : "";
+              return `<label class="procurement-filter-option"><input type="checkbox" value="${safeValue}"${checked} onchange="updateProcurementFilterSelection('${id}', this.value, this.checked)"><span>${safeValue}</span></label>`;
+            }).join("")
+          : '<div class="procurement-filter-empty">Tidak ada pilihan</div>';
+      }
+      const trigger = document.getElementById(`${id}Trigger`);
+      if (trigger) trigger.dataset.placeholder = label;
+      updateProcurementFilterTrigger(id);
+    }
 
-      (Array.isArray(rawData) ? rawData : []).forEach(item => {
+    function toggleProcurementFilterMenu(id) {
+      const menu = document.getElementById(`${id}Menu`);
+      const trigger = document.getElementById(`${id}Trigger`);
+      if (!menu || !trigger) return;
+      const shouldOpen = menu.hidden;
+      document.querySelectorAll(".procurement-filter-menu").forEach(otherMenu => {
+        otherMenu.hidden = true;
+      });
+      document.querySelectorAll(".procurement-filter-trigger").forEach(otherTrigger => {
+        otherTrigger.setAttribute("aria-expanded", "false");
+      });
+      menu.hidden = !shouldOpen;
+      trigger.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    function updateProcurementFilterSelection(id, value, checked) {
+      const current = getProcurementFilterValues(id);
+      setProcurementFilterValues(id, checked ? [...current, value] : current.filter(item => item !== value));
+      applyProcurementFilters();
+    }
+
+    function procurementRowsForSelectedLevel() {
+      const selected = getProcurementFilterValues("dataFilterLevel");
+      if (!selected.length) return Array.isArray(rawData) ? rawData : [];
+      return (Array.isArray(rawData) ? rawData : []).filter(item =>
+        selected.some(level => level.toUpperCase() === "YAYASAN"
+          ? isYayasanRecord(item)
+          : String(item?.LEVEL || "").trim().toUpperCase() === level.toUpperCase())
+      );
+    }
+
+    function populateDataProcurementFilters() {
+      const selections = {
+        level: getProcurementFilterValues("dataFilterLevel"),
+        period: getProcurementFilterValues("dataFilterPeriodeThn"),
+        bidang: getProcurementFilterValues("dataFilterBidang"),
+        bagian: getProcurementFilterValues("dataFilterBagian")
+      };
+      const source = Array.isArray(rawData) ? rawData : [];
+      const levels = new Set(["DIREKTORAT PENDIDIKAN", "DIREKTORAT PENGELOLA WAQAF PRODUKTIF", "YAYASAN"]);
+      source.forEach(item => {
         const level = String(item?.LEVEL || "").trim();
         if (level) levels.add(level);
       });
 
-      select.innerHTML = '<option value="">-- Semua Level --</option>';
-
-      [...levels]
-        .filter(Boolean)
-        .sort((a, b) => a.localeCompare(b, "id"))
-        .forEach(level => {
-          const opt = document.createElement("option");
-          opt.value = level;
-          opt.textContent = level;
-          select.appendChild(opt);
+      setProcurementFilterOptions(
+        "dataFilterLevel",
+        "Semua Level",
+        [...levels].sort((a, b) => a.localeCompare(b, "id")),
+        selections.level
+      );
+      const levelRows = procurementRowsForSelectedLevel();
+      const periods = [...new Set(levelRows.map(item => String(item?.PERIODE_THN || "").trim()).filter(Boolean))]
+        .sort((a, b) => {
+          const yearA = Number((a.match(/\d{4}/) || ["0"])[0]);
+          const yearB = Number((b.match(/\d{4}/) || ["0"])[0]);
+          return yearA - yearB || a.localeCompare(b, "id", { numeric: true });
         });
-
-      if ([...select.options].some(opt => opt.value === currentValue)) {
-        select.value = currentValue;
-      }
-
-      // Setiap kali opsi level selesai diperbarui, sinkronkan periode.
-      populateDataProcurementPeriodOptions();
-    }
-
-    // Periode Data Procurement mengikuti LEVEL yang dipilih:
-    // Yayasan menampilkan tahun kalender (contoh 2024, 2025),
-    // Direktorat Pendidikan menampilkan tahun ajaran (contoh 2024/2025).
-    // Sumber periode tetap dari PERIODE_THN pada data aktual.
-    function populateDataProcurementPeriodOptions() {
-      const select = document.getElementById("dataFilterPeriodeThn");
-      if (!select) return;
-
-      const selectedLevel = String(
-        document.getElementById("dataFilterLevel")?.value || ""
-      ).trim().toUpperCase();
-      const previousValue = String(select.value || "").trim();
-      const source = Array.isArray(rawData) ? rawData : [];
-      const periods = new Set();
-
-      source.forEach(item => {
-        const itemLevel = String(item?.LEVEL || "").trim().toUpperCase();
-        if (selectedLevel && itemLevel !== selectedLevel) return;
-
-        const period = String(item?.PERIODE_THN || "").trim();
-        if (!period) return;
-
-        // Pastikan format periode sesuai level agar opsi lintas level
-        // tidak ikut muncul pada dropdown.
-        if (selectedLevel === "YAYASAN" && !/^\d{4}$/.test(period)) return;
-        if (selectedLevel === "DIREKTORAT PENDIDIKAN" && !/^\d{4}\s*\/\s*\d{4}$/.test(period)) return;
-
-        periods.add(period);
-      });
-
-      const sortedPeriods = [...periods].sort((a, b) => {
-        const yearA = Number((a.match(/\d{4}/) || ["0"])[0]);
-        const yearB = Number((b.match(/\d{4}/) || ["0"])[0]);
-        return yearA - yearB || a.localeCompare(b, "id");
-      });
-
-      select.innerHTML = '<option value="">-- Semua Periode Thn --</option>';
-      sortedPeriods.forEach(period => {
-        const option = document.createElement("option");
-        option.value = period;
-        option.textContent = period;
-        select.appendChild(option);
-      });
-
-      // Pertahankan pilihan sebelumnya hanya jika masih tersedia pada level ini.
-      if (sortedPeriods.includes(previousValue)) {
-        select.value = previousValue;
-      } else {
-        select.value = "";
-      }
+      const bidang = [...new Set(levelRows.map(item => String(item?.BIDANG || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "id"));
+      const bagian = [...new Set(levelRows.map(item => String(item?.BAGIAN || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "id"));
+      setProcurementFilterOptions("dataFilterPeriodeThn", "Semua Periode Thn", periods, selections.period);
+      setProcurementFilterOptions("dataFilterBidang", "Semua Bidang", bidang, selections.bidang);
+      setProcurementFilterOptions("dataFilterBagian", "Semua Bagian", bagian, selections.bagian);
     }
 
     function handleDataProcurementLevelChange() {
-      const periodSelect = document.getElementById("dataFilterPeriodeThn");
-      if (periodSelect) periodSelect.value = "";
-      populateDataProcurementPeriodOptions();
+      populateDataProcurementFilters();
       applyProcurementFilters();
     }
 
     function populateDataProcurementBagianOptions() {
-      const select = document.getElementById("dataFilterBagian");
-      if (!select) return;
-
-      select.innerHTML =
-        '<option value="">-- Semua Bagian --</option>';
-
-      const allBagian = [];
-
-      Object.values(bagianByBidang).forEach(list => {
-        list.forEach(b => allBagian.push(b));
-      });
-
-      [...new Set(allBagian)].forEach(bagian => {
-        const opt = document.createElement("option");
-        opt.value = bagian;
-        opt.textContent = bagian;
-        select.appendChild(opt);
-      });
+      populateDataProcurementFilters();
     }
 
     // Format Rupiah

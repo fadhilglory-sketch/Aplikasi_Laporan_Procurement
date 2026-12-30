@@ -712,15 +712,18 @@
 
     <!-- ================= DATA TABLE SECTION ================= -->
     <div class="glass-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60">
-      <div class="p-5 border-b border-slate-700/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="p-5 border-b border-slate-700/60 flex flex-col md:flex-row md:items-center justify-between gap-4 procurement-data-header">
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-table text-emerald-400"></i>
+            <span class="procurement-data-title-icon"><i class="fa-solid fa-file-invoice"></i></span>
+            <span>
             Rincian Data Procurement
+            <small>Monitoring &amp; Laporan Pengadaan Barang/Jasa</small>
+            </span>
           </h3>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap justify-end">
+        <div class="flex items-center gap-2 flex-wrap justify-end procurement-data-controls">
           <div class="relative">
             <input
               type="text"
@@ -733,48 +736,29 @@
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
           </div>
 
-          <select
-            id="dataFilterBidang"
-            onchange="applyProcurementFilters()"
-            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
-          >
-            <option value="">-- Semua Bidang --</option>
-            <option value="PENDIDIKAN">PENDIDIKAN</option>
-            <option value="SEKRETARIAT PENDIDIKAN">SEKRETARIAT PENDIDIKAN</option>
-            <option value="BIDANG PENGEMBANGAN PENDIDIKAN">BIDANG PENGEMBANGAN PENDIDIKAN</option>
-            <option value="KEUANGAN PENDIDIKAN">KEUANGAN PENDIDIKAN</option>
-          </select>
+          <div class="procurement-multi-filter" data-filter-id="dataFilterBidang">
+            <button id="dataFilterBidangTrigger" type="button" class="procurement-filter-trigger" aria-expanded="false" aria-controls="dataFilterBidangMenu" onclick="toggleProcurementFilterMenu('dataFilterBidang')"><i class="fa-solid fa-layer-group"></i><span>Semua Bidang</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div id="dataFilterBidangMenu" class="procurement-filter-menu" role="group" aria-label="Filter Bidang" hidden></div>
+            <select id="dataFilterBidang" multiple hidden aria-label="Filter Bidang"></select>
+          </div>
 
-          <select
-            id="dataFilterPeriodeThn"
-            onchange="applyProcurementFilters()"
-            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
-          >
-            <option value="">-- Semua Periode Thn --</option>
-            <option value="2024/2025">2024/2025</option>
-            <option value="2025/2026">2025/2026</option>
-            <option value="2026/2027">2026/2027</option>
-            <option value="2027/2028">2027/2028</option>
-          </select>
+          <div class="procurement-multi-filter" data-filter-id="dataFilterPeriodeThn">
+            <button id="dataFilterPeriodeThnTrigger" type="button" class="procurement-filter-trigger" aria-expanded="false" aria-controls="dataFilterPeriodeThnMenu" onclick="toggleProcurementFilterMenu('dataFilterPeriodeThn')"><i class="fa-regular fa-calendar-days"></i><span>Semua Periode Thn</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div id="dataFilterPeriodeThnMenu" class="procurement-filter-menu" role="group" aria-label="Filter Periode Tahun" hidden></div>
+            <select id="dataFilterPeriodeThn" multiple hidden aria-label="Filter Periode Tahun"></select>
+          </div>
 
-          <select
-            id="dataFilterBagian"
-            onchange="applyProcurementFilters()"
-            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
-          >
-            <option value="">-- Semua Bagian --</option>
-          </select>
+          <div class="procurement-multi-filter" data-filter-id="dataFilterBagian">
+            <button id="dataFilterBagianTrigger" type="button" class="procurement-filter-trigger" aria-expanded="false" aria-controls="dataFilterBagianMenu" onclick="toggleProcurementFilterMenu('dataFilterBagian')"><i class="fa-solid fa-building"></i><span>Semua Bagian</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div id="dataFilterBagianMenu" class="procurement-filter-menu" role="group" aria-label="Filter Bagian" hidden></div>
+            <select id="dataFilterBagian" multiple hidden aria-label="Filter Bagian"></select>
+          </div>
 
-          <select
-            id="dataFilterLevel"
-            onchange="handleDataProcurementLevelChange()"
-            class="glass-input text-xs px-3 py-2 rounded-xl text-slate-200"
-            aria-label="Filter Level"
-          >
-            <option value="">-- Semua Level --</option>
-            <option value="DIREKTORAT PENDIDIKAN">DIREKTORAT PENDIDIKAN</option>
-            <option value="YAYASAN">YAYASAN</option>
-          </select>
+          <div class="procurement-multi-filter" data-filter-id="dataFilterLevel">
+            <button id="dataFilterLevelTrigger" type="button" class="procurement-filter-trigger" aria-expanded="false" aria-controls="dataFilterLevelMenu" onclick="toggleProcurementFilterMenu('dataFilterLevel')"><i class="fa-solid fa-chart-column"></i><span>Semua Level</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div id="dataFilterLevelMenu" class="procurement-filter-menu" role="group" aria-label="Filter Level" hidden></div>
+            <select id="dataFilterLevel" multiple hidden aria-label="Filter Level"></select>
+          </div>
 
           <button
             type="button"
