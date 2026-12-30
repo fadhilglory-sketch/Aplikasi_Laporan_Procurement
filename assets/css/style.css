@@ -8969,3 +8969,72 @@ header.app-main-premium::after{
   #data .procurement-data-header{padding:14px!important}
   #data #procurementTotals{margin:0 8px 10px;padding:13px 10px}
 }
+
+/* Preserve the original dark surfaces on Data Procurement. */
+#data>.glass-card{background:rgba(5,20,43,.97)!important}
+#data .procurement-data-header{
+  background:linear-gradient(90deg,rgba(10,27,49,.78),rgba(8,22,42,.58))!important;
+}
+#data .procurement-data-header h3{color:#f8fafc!important}
+#data .procurement-data-header h3 small{color:#94a3b8}
+#data .procurement-data-controls{
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+#data #searchTable{
+  border-color:rgba(66,91,124,.72)!important;
+  background:rgba(7,19,40,.94)!important;
+  color:#e2e8f0!important;
+}
+#data .procurement-data-controls>.relative>i{color:#94a3b8!important}
+#data .procurement-filter-trigger{
+  border-color:rgba(66,91,124,.72);
+  background:rgba(7,19,40,.94);
+  color:#dce6ec;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 2px 6px rgba(0,0,0,.12);
+}
+#data .procurement-filter-trigger>i:first-child{color:#26c9e8}
+#data .procurement-filter-trigger>i:last-child{color:#94a3b8}
+#data .procurement-filter-trigger:hover,
+#data .procurement-filter-trigger[aria-expanded="true"]{
+  border-color:#26c9e8;
+  background:rgba(7,19,40,.98);
+  box-shadow:0 0 0 3px rgba(25,199,255,.1);
+}
+#data .procurement-filter-menu{
+  border-color:rgba(66,91,124,.8);
+  background:linear-gradient(155deg,#102947,#07172d);
+  box-shadow:0 14px 32px rgba(0,0,0,.4);
+  scrollbar-color:#277fc5 #061c3c;
+}
+#data .procurement-filter-option{color:#dce6ec}
+#data .procurement-filter-option:hover{background:rgba(25,199,255,.1)}
+#data .procurement-filter-empty{color:#94a3b8}
+#data #procurementTotals{
+  border-color:rgba(71,85,105,.32);
+  background:
+    radial-gradient(circle at 0 100%,rgba(25,199,255,.055),transparent 30%),
+    linear-gradient(180deg,rgba(5,18,37,.92),rgba(5,15,31,.98));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+#data #procurementTotals::before{
+  background:linear-gradient(90deg,transparent,#26c9e8,#00e6b8,#7b61ff,transparent);
+  box-shadow:0 0 8px rgba(25,199,255,.35);
+}
+#data .procurement-total-title{color:#dcecff}
+#data .procurement-total-title i{color:#26c9e8;text-shadow:0 0 8px rgba(25,199,255,.35)}
+#data .procurement-total-count{
+  border-color:rgba(71,85,105,.32);
+  background:rgba(7,19,40,.45);
+  color:#94a3b8;
+}
+#data .procurement-total-card{
+  background:linear-gradient(145deg,rgba(7,23,44,.96),rgba(5,15,31,.92));
+  box-shadow:inset 0 0 16px rgba(25,199,255,.025);
+}
+#data .procurement-total-info span{color:#8293ad}
+#data .procurement-total-card.total-anggaran .procurement-total-icon{background:rgba(59,130,246,.1)}
+#data .procurement-total-card.total-diajukan .procurement-total-icon{background:rgba(251,191,36,.1)}
+#data .procurement-total-card.total-realisasi .procurement-total-icon{background:rgba(0,230,184,.1)}
+#data .procurement-total-card.total-efisiensi .procurement-total-icon{background:rgba(192,132,252,.1)}
