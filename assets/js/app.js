@@ -86,6 +86,7 @@ function getProcurementApiToken() {
 
     // State Aplikasi
     let rawData = [];
+    const dashboardFilterSelections = Object.create(null);
 
     // DATA KHUSUS DASHBOARD
     let dashboardFilteredData = [];
@@ -184,13 +185,6 @@ function getProcurementApiToken() {
         }, 50);
       }
 
-      if (pageName === 'dashboardYayasan') {
-        setTimeout(() => {
-          applyYayasanDashboardFilters();
-          renderYayasanDashboard();
-        }, 50);
-      }
-
       if (pageName === 'laporanTahunan') {
         setTimeout(() => {
           populateAnnualMonthOptions();
@@ -218,6 +212,24 @@ function getProcurementApiToken() {
       populateDataProcurementLevelOptions();
       applyStoredSettings();
       updateSettingsDatabaseInfo();
+      document.addEventListener("click", event => {
+        if (event.target.closest(".dashboard-filter-field")) return;
+        document.querySelectorAll(".dashboard-filter-menu").forEach(menu => {
+          menu.hidden = true;
+        });
+        document.querySelectorAll(".dashboard-filter-trigger").forEach(trigger => {
+          trigger.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        document.querySelectorAll(".dashboard-filter-menu").forEach(menu => {
+          menu.hidden = true;
+        });
+        document.querySelectorAll(".dashboard-filter-trigger").forEach(trigger => {
+          trigger.setAttribute("aria-expanded", "false");
+        });
+      });
     };
 
 
@@ -1020,8 +1032,8 @@ function getProcurementApiToken() {
 
       // Default periode hanya diterapkan ketika Dashboard belum memilih periode.
       const dashPeriod = document.getElementById("filterPeriodeThn");
-      if (dashPeriod && !dashPeriod.value) {
-        dashPeriod.value = cfg.defaultPeriod || "2026/2027";
+      if (dashPeriod && !getDashboardFilterValues("filterPeriodeThn").length) {
+        dashboardFilterSelections.filterPeriodeThn = [cfg.defaultPeriod || "2026/2027"];
       }
       updateDashboardPeriodBadge();
     }
@@ -3478,7 +3490,6 @@ function getProcurementApiToken() {
           // Dashboard dan Data Procurement menggunakan dataset filter
           // masing-masing. Keduanya wajib dijalankan setelah data masuk.
           applyDashboardFilters();
-          applyYayasanDashboardFilters();
           applyProcurementFilters();
           populateReportPeriodeOptions();
           populateReportBagianOptions();
@@ -3527,21 +3538,101 @@ function getProcurementApiToken() {
       );
     }
 
-    function setDashboardFilterOptions(select, defaultLabel, values, currentValue) {
-      if (!select) return;
-      select.innerHTML = "";
-      const defaultOption = document.createElement("option");
-      defaultOption.value = "";
-      defaultOption.textContent = defaultLabel;
-      select.appendChild(defaultOption);
+    function dashboardRowsForLevels(levels = []) {
+      if (!levels.length) return Array.isArray(rawData) ? rawData : [];
+      const selectedLevels = new Set(levels.map(level => level.toUpperCase()));
+      return (Array.isArray(rawData) ? rawData : []).filter(item => {
+        const level = String(item?.LEVEL || "").trim().toUpperCase();
+        return (selectedLevels.has("YAYASAN") && isYayasanRecord(item)) ||
+          selectedLevels.has(level);
+      });
+    }
 
+    function getDashboardFilterValues(id) {
+      const select = document.getElementById(id);
+      if (!select || !select.options.length) return dashboardFilterSelections[id] || [];
+      const selected = [...select.options].filter(option => option.selected).map(option => option.value);
+      dashboardFilterSelections[id] = selected;
+      return selected;
+    }
+
+    function setDashboardFilterValues(id, values) {
+      dashboardFilterSelections[id] = [...new Set(values || [])];
+      const select = document.getElementById(id);
+      if (select) {
+        [...select.options].forEach(option => {
+          option.selected = dashboardFilterSelections[id].includes(option.value);
+        });
+      }
+      updateDashboardFilterTrigger(id);
+    }
+
+    function updateDashboardFilterTrigger(id) {
+      const select = document.getElementById(id);
+      const trigger = document.getElementById(`${id}Trigger`);
+      if (!select || !trigger) return;
+      const selectedOptions = [...select.options].filter(option => option.selected);
+      const label = trigger.querySelector("span");
+      if (!label) return;
+      if (!selectedOptions.length) {
+        label.textContent = trigger.dataset.placeholder || "Semua";
+      } else if (selectedOptions.length === 1) {
+        label.textContent = selectedOptions[0].textContent;
+      } else {
+        label.textContent = `${selectedOptions.length} dipilih`;
+      }
+      trigger.classList.toggle("has-selection", selectedOptions.length > 0);
+    }
+
+    function setDashboardFilterOptions(select, defaultLabel, values, currentValues) {
+      if (!select) return;
+      const selectedValues = (Array.isArray(currentValues) ? currentValues : [])
+        .filter(value => values.includes(value));
+      select.innerHTML = "";
       values.forEach(value => {
         const option = document.createElement("option");
         option.value = value;
         option.textContent = value;
+        option.selected = selectedValues.includes(value);
         select.appendChild(option);
       });
-      select.value = values.includes(currentValue) ? currentValue : "";
+      dashboardFilterSelections[select.id] = selectedValues;
+
+      const menu = document.getElementById(`${select.id}Menu`);
+      if (menu) {
+        menu.innerHTML = values.length
+          ? values.map(value => {
+              const safeValue = escapeDashboardHtml(value);
+              const checked = selectedValues.includes(value) ? " checked" : "";
+              return `<label class="dashboard-filter-option"><input type="checkbox" value="${safeValue}"${checked} onchange="updateDashboardFilterSelection('${select.id}', this.value, this.checked)"><span>${safeValue}</span></label>`;
+            }).join("")
+          : '<div class="dashboard-filter-empty">Tidak ada pilihan</div>';
+      }
+      const trigger = document.getElementById(`${select.id}Trigger`);
+      if (trigger) trigger.dataset.placeholder = defaultLabel;
+      updateDashboardFilterTrigger(select.id);
+    }
+
+    function toggleDashboardFilterMenu(id) {
+      const menu = document.getElementById(`${id}Menu`);
+      const trigger = document.getElementById(`${id}Trigger`);
+      if (!menu || !trigger) return;
+      const shouldOpen = menu.hidden;
+      document.querySelectorAll(".dashboard-filter-menu").forEach(otherMenu => {
+        otherMenu.hidden = true;
+      });
+      document.querySelectorAll(".dashboard-filter-trigger").forEach(otherTrigger => {
+        otherTrigger.setAttribute("aria-expanded", "false");
+      });
+      menu.hidden = !shouldOpen;
+      trigger.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    function updateDashboardFilterSelection(id, value, checked) {
+      const current = getDashboardFilterValues(id);
+      const next = checked ? [...current, value] : current.filter(item => item !== value);
+      setDashboardFilterValues(id, next);
+      applyDashboardFilters();
     }
 
     function populateDashboardFilterOptions() {
@@ -3553,11 +3644,13 @@ function getProcurementApiToken() {
       if (!levelEl || !bidangEl || !bagianEl || !periodEl || !keteranganEl) return;
 
       const current = {
-        level: levelEl.value,
-        bidang: bidangEl.value,
-        bagian: bagianEl.value,
-        period: periodEl.value,
-        keterangan: keteranganEl.value
+        level: getDashboardFilterValues("filterLevel"),
+        period: getDashboardFilterValues("filterPeriodeThn"),
+        bidang: getDashboardFilterValues("filterBidang"),
+        bagian: getDashboardFilterValues("filterBagian"),
+        work: getDashboardFilterValues("filterStatusPekerjaan"),
+        payment: getDashboardFilterValues("filterStatusPencairan"),
+        keterangan: getDashboardFilterValues("filterKeterangan")
       };
       const levels = new Set([
         "DIREKTORAT PENDIDIKAN",
@@ -3571,19 +3664,20 @@ function getProcurementApiToken() {
       if ((Array.isArray(rawData) ? rawData : []).some(isYayasanRecord)) levels.add("YAYASAN");
 
       const sortedLevels = [...levels].sort((a, b) => a.localeCompare(b, "id"));
-      setDashboardFilterOptions(levelEl, "-- Semua Level --", sortedLevels, current.level);
+      setDashboardFilterOptions(levelEl, "Semua Level", sortedLevels, current.level);
 
-      const levelRows = dashboardRowsForLevel(levelEl.value);
+      const levelRows = dashboardRowsForLevels(getDashboardFilterValues("filterLevel"));
       const bidangValues = [...new Set(levelRows.map(item => String(item?.BIDANG || "").trim()).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, "id"));
-      setDashboardFilterOptions(bidangEl, "-- Semua Bidang --", bidangValues, current.bidang);
+      setDashboardFilterOptions(bidangEl, "Semua Bidang", bidangValues, current.bidang);
 
       const bidangRows = levelRows.filter(item =>
-        !bidangEl.value || String(item?.BIDANG || "").trim() === bidangEl.value
+        !getDashboardFilterValues("filterBidang").length ||
+        getDashboardFilterValues("filterBidang").includes(String(item?.BIDANG || "").trim())
       );
       const bagianValues = [...new Set(bidangRows.map(item => String(item?.BAGIAN || "").trim()).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, "id"));
-      setDashboardFilterOptions(bagianEl, "-- Semua Bagian --", bagianValues, current.bagian);
+      setDashboardFilterOptions(bagianEl, "Semua Bagian", bagianValues, current.bagian);
 
       const periods = [...new Set(levelRows.map(item => String(item?.PERIODE_THN || "").trim()).filter(Boolean))]
         .sort((a, b) => {
@@ -3591,18 +3685,31 @@ function getProcurementApiToken() {
           const yearB = Number((b.match(/\d{4}/) || ["0"])[0]);
           return yearA - yearB || a.localeCompare(b, "id", { numeric: true });
         });
-      setDashboardFilterOptions(periodEl, "-- Semua Periode Thn --", periods, current.period);
+      setDashboardFilterOptions(periodEl, "Semua Periode Thn", periods, current.period);
 
       const keteranganValues = [...new Set(levelRows.map(item => String(item?.KETERANGAN || "").trim()).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, "id"));
-      setDashboardFilterOptions(keteranganEl, "-- Semua Keterangan --", keteranganValues, current.keterangan);
+      setDashboardFilterOptions(keteranganEl, "Semua Ket", keteranganValues, current.keterangan);
+
+      const workValues = [...new Set(levelRows.map(item => String(item?.STATUS_PEKERJAAN || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "id"));
+      setDashboardFilterOptions(
+        document.getElementById("filterStatusPekerjaan"),
+        "Semua Status Pekerjaan",
+        workValues,
+        current.work
+      );
+      const paymentValues = [...new Set(levelRows.map(item => String(item?.STATUS_PENCAIRAN || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "id"));
+      setDashboardFilterOptions(
+        document.getElementById("filterStatusPencairan"),
+        "Semua Status Pencairan",
+        paymentValues,
+        current.payment
+      );
     }
 
     function onDashboardLevelChange() {
-      ["filterBidang", "filterBagian", "filterPeriodeThn", "filterKeterangan"].forEach(id => {
-        const select = document.getElementById(id);
-        if (select) select.value = "";
-      });
       applyDashboardFilters();
     }
 
@@ -3699,11 +3806,10 @@ function getProcurementApiToken() {
     // Hanya memengaruhi KPI + semua grafik Dashboard
     // =====================================================
     function updateDashboardPeriodBadge() {
-      const select = document.getElementById("filterPeriodeThn");
       const badge = document.getElementById("dashboardPeriodBadgeText");
       if (!badge) return;
-      const value = select?.value || "Semua Periode";
-      badge.textContent = value;
+      const values = getDashboardFilterValues("filterPeriodeThn");
+      badge.textContent = values.length ? values.join(", ") : "Semua Periode";
     }
 
     
@@ -4023,84 +4129,45 @@ function getProcurementApiToken() {
       const el = id => document.getElementById(id);
 
       populateDashboardFilterOptions();
-      const fLevel = el("filterLevel")?.value || "";
-      const fBidang = el("filterBidang")?.value || "";
-      const fBagian = el("filterBagian")?.value || "";
-      const fStatusWork = el("filterStatusPekerjaan")?.value || "";
-      const fStatusCair = el("filterStatusPencairan")?.value || "";
-      const fPeriodeThn = el("filterPeriodeThn")?.value || "";
-      const fKeterangan = el("filterKeterangan")?.value || "";
+      const fLevel = getDashboardFilterValues("filterLevel");
+      const fBidang = getDashboardFilterValues("filterBidang");
+      const fBagian = getDashboardFilterValues("filterBagian");
+      const fStatusWork = getDashboardFilterValues("filterStatusPekerjaan");
+      const fStatusCair = getDashboardFilterValues("filterStatusPencairan");
+      const fPeriodeThn = getDashboardFilterValues("filterPeriodeThn");
+      const fKeterangan = getDashboardFilterValues("filterKeterangan");
 
-      const dashboardBaseData = dashboardRowsForLevel(fLevel);
+      const dashboardBaseData = dashboardRowsForLevels(fLevel);
+      const matchesSelection = (selected, value, caseInsensitive = false) => {
+        if (!selected.length) return true;
+        const normalized = String(value || "").trim();
+        return selected.some(item => caseInsensitive
+          ? item.toUpperCase() === normalized.toUpperCase()
+          : item === normalized);
+      };
 
       updateDashboardPeriodBadge();
 
       dashboardFilteredData = dashboardBaseData.filter(item => {
-        const matchLevel =
-          !fLevel ||
-          (fLevel.toUpperCase() === "YAYASAN"
-            ? isYayasanRecord(item)
-            : String(item.LEVEL || "").trim().toUpperCase() === fLevel.toUpperCase());
-        const matchBidang =
-          !fBidang || String(item.BIDANG || "").trim() === fBidang;
-
-        const matchBagian =
-          !fBagian || String(item.BAGIAN || "").trim() === fBagian;
-
-        const matchWork =
-          !fStatusWork ||
-          String(item.STATUS_PEKERJAAN || "").trim() === fStatusWork;
-
-        const matchCair =
-          !fStatusCair ||
-          String(item.STATUS_PENCAIRAN || "").trim() === fStatusCair;
-
-        const matchPeriode =
-          !fPeriodeThn ||
-          String(item.PERIODE_THN || "").trim() === fPeriodeThn;
-
-        const matchKeterangan =
-          !fKeterangan ||
-          String(item.KETERANGAN || "").trim() === fKeterangan;
-
         return (
-          matchLevel &&
-          matchBidang &&
-          matchBagian &&
-          matchWork &&
-          matchCair &&
-          matchPeriode &&
-          matchKeterangan
+          matchesSelection(fBidang, item.BIDANG) &&
+          matchesSelection(fBagian, item.BAGIAN) &&
+          matchesSelection(fStatusWork, item.STATUS_PEKERJAAN, true) &&
+          matchesSelection(fStatusCair, item.STATUS_PENCAIRAN, true) &&
+          matchesSelection(fPeriodeThn, item.PERIODE_THN) &&
+          matchesSelection(fKeterangan, item.KETERANGAN)
         );
       });
 
       // Grafik tren tetap menggunakan data dengan filter lain aktif,
       // tetapi tidak dipengaruhi filter periode utama.
       dashboardFilteredDataTanpaPeriode = dashboardBaseData.filter(item => {
-        const matchBidang =
-          !fBidang || String(item.BIDANG || "").trim() === fBidang;
-
-        const matchBagian =
-          !fBagian || String(item.BAGIAN || "").trim() === fBagian;
-
-        const matchWork =
-          !fStatusWork ||
-          String(item.STATUS_PEKERJAAN || "").trim() === fStatusWork;
-
-        const matchCair =
-          !fStatusCair ||
-          String(item.STATUS_PENCAIRAN || "").trim() === fStatusCair;
-
-        const matchKeterangan =
-          !fKeterangan ||
-          String(item.KETERANGAN || "").trim() === fKeterangan;
-
         return (
-          matchBidang &&
-          matchBagian &&
-          matchWork &&
-          matchCair &&
-          matchKeterangan
+          matchesSelection(fBidang, item.BIDANG) &&
+          matchesSelection(fBagian, item.BAGIAN) &&
+          matchesSelection(fStatusWork, item.STATUS_PEKERJAAN, true) &&
+          matchesSelection(fStatusCair, item.STATUS_PENCAIRAN, true) &&
+          matchesSelection(fKeterangan, item.KETERANGAN)
         );
       });
 
@@ -4217,12 +4284,13 @@ function getProcurementApiToken() {
       ];
 
       ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
+        if (id.startsWith("filter") && id !== "filterPeriodePendidikan") {
+          setDashboardFilterValues(id, []);
+        } else {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        }
       });
-
-      const period = document.getElementById("filterPeriodeThn");
-      if (period) period.value = "2026/2027";
 
       const pendidikanPeriod = document.getElementById("filterPeriodePendidikan");
       if (pendidikanPeriod) pendidikanPeriod.value = "";
@@ -5079,7 +5147,8 @@ async function exportToExcel() {
       const scoreEl=document.getElementById('execHealthScore'); if(scoreEl) scoreEl.textContent=score;
       const badge=document.getElementById('execHealthBadge');
       if(badge){badge.style.borderColor=score>=80?'rgba(0,230,184,.32)':score>=60?'rgba(255,173,51,.3)':'rgba(255,80,110,.32)'; const dot=badge.querySelector('.exec-health-dot'); if(dot){dot.style.background=score>=80?'#00e6b8':score>=60?'#ffad33':'#ff506e';dot.style.boxShadow='0 0 12px '+(score>=80?'#00e6b8':score>=60?'#ffad33':'#ff506e')}}
-      const period=document.getElementById('filterPeriodeThn')?.value||'Semua periode';
+      const selectedPeriods=getDashboardFilterValues("filterPeriodeThn");
+      const period=selectedPeriods.length?selectedPeriods.join(", "):"Semua periode";
       const ctx=document.getElementById('execContext'); if(ctx) ctx.textContent=`Ringkasan manajemen untuk ${period} • ${count.toLocaleString('id-ID')} transaksi terfilter`;
       const set=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val};
       set('execAnggaran',money(anggaran));set('execDiajukan',money(diajukan));set('execRealisasi',money(realisasi));
@@ -5148,7 +5217,8 @@ async function exportToExcel() {
          Filter lain (Bidang/Bagian/Status/Keterangan) tetap sama.
          ===================================================== */
       const periodEl = document.getElementById("filterPeriodeThn");
-      const currentPeriod = String(periodEl?.value || "").trim();
+      const selectedPeriods = getDashboardFilterValues("filterPeriodeThn");
+      const currentPeriod = selectedPeriods.length === 1 ? selectedPeriods[0] : "";
 
       let previousPeriod = "";
       let previousData = [];
@@ -7221,8 +7291,9 @@ function renderChartRealisasiBulanan() {
       // Pendidikan mengikuti tahun ajaran; Yayasan dan Waqaf mengikuti tahun kalender.
       // Data: PERIODE_THN + TIMELINE + REALISASI
       // =====================================================
-      const selectedLevel = String(document.getElementById("filterLevel")?.value || "").trim().toUpperCase();
-      const isEducationLevel = selectedLevel === "DIREKTORAT PENDIDIKAN";
+      const selectedLevels = getDashboardFilterValues("filterLevel").map(level => level.toUpperCase());
+      const isEducationLevel = selectedLevels.length > 0 &&
+        selectedLevels.every(level => level === "DIREKTORAT PENDIDIKAN");
       const monthNames = isEducationLevel ? [
         "Jul", "Agu", "Sep", "Okt", "Nov", "Des",
         "Jan", "Feb", "Mar", "Apr", "Mei", "Jun"
@@ -8821,16 +8892,14 @@ function printDashboardReport(sectionId){
     table.style.width='100%';table.style.minWidth='0';table.style.tableLayout='auto';
   });
 
-  const filterIds=isYayasan?[
-    ['Bidang','yayasanFilterBidang'],['Bagian','yayasanFilterBagian'],['Status Pekerjaan','yayasanFilterStatusPekerjaan'],
-    ['Status Pencairan','yayasanFilterStatusPencairan'],['Periode','yayasanFilterPeriode'],['Keterangan','yayasanFilterKeterangan']
-  ]:[
-    ['Level','filterLevel'],['Bidang','filterBidang'],['Bagian','filterBagian'],['Status Pekerjaan','filterStatusPekerjaan'],
-    ['Status Pencairan','filterStatusPencairan'],['Periode','filterPeriodeThn'],['Keterangan','filterKeterangan']
+  const filterIds=[
+    ['Level','filterLevel'],['Periode Thn','filterPeriodeThn'],['Bidang','filterBidang'],
+    ['Bagian','filterBagian'],['Status Pekerjaan','filterStatusPekerjaan'],
+    ['Status Pencairan','filterStatusPencairan'],['Ket','filterKeterangan']
   ];
   const filterText=filterIds.map(([label,id])=>{
-    const el=document.getElementById(id);if(!el||!el.value)return '';
-    return label+': '+(el.options&&el.selectedIndex>=0?el.options[el.selectedIndex].text:el.value);
+    const values=getDashboardFilterValues(id);if(!values.length)return '';
+    return label+': '+values.join(', ');
   }).filter(Boolean).join('  |  ')||'Semua data';
   const printedAt=new Date().toLocaleString('id-ID',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
 

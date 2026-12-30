@@ -417,11 +417,6 @@
         <span>Dashboard</span>
       </div>
 
-      <div class="sidebar-menu" data-page="dashboardYayasan" data-tooltip="Dashboard Yayasan" onclick="showPage('dashboardYayasan')">
-        <i class="fa-solid fa-building-columns"></i>
-        <span>Dashboard Yayasan</span>
-      </div>
-
       <div class="sidebar-section-title">Operasional</div>
       <div class="sidebar-menu" data-page="pengadaan" data-tooltip="Pengadaan" onclick="showPage('pengadaan')">
         <i class="fa-solid fa-cart-shopping"></i>
@@ -466,43 +461,54 @@
       <b>FILTER DATA:</b>
     </div>
 
-    <select id="filterLevel" onchange="onDashboardLevelChange()" class="dash-select">
-      <option value="">-- Semua Level --</option>
-      <option value="DIREKTORAT PENDIDIKAN">DIREKTORAT PENDIDIKAN</option>
-      <option value="DIREKTORAT PENGELOLA WAQAF PRODUKTIF">DIREKTORAT PENGELOLA WAQAF PRODUKTIF</option>
-      <option value="YAYASAN">YAYASAN</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterLevelTrigger">Level</label>
+      <button id="filterLevelTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterLevelMenu" onclick="toggleDashboardFilterMenu('filterLevel')"><span>Semua Level</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterLevelMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Level" hidden></div>
+      <select id="filterLevel" multiple hidden aria-label="Level"></select>
+    </div>
 
-    <select id="filterBidang" onchange="applyDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Bidang --</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterPeriodeThnTrigger">Periode Thn</label>
+      <button id="filterPeriodeThnTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterPeriodeThnMenu" onclick="toggleDashboardFilterMenu('filterPeriodeThn')"><span>Semua Periode Thn</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterPeriodeThnMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Periode Thn" hidden></div>
+      <select id="filterPeriodeThn" multiple hidden aria-label="Periode Thn"></select>
+    </div>
 
-    <select id="filterBagian" onchange="applyDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Bagian --</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterBidangTrigger">Bidang</label>
+      <button id="filterBidangTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterBidangMenu" onclick="toggleDashboardFilterMenu('filterBidang')"><span>Semua Bidang</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterBidangMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Bidang" hidden></div>
+      <select id="filterBidang" multiple hidden aria-label="Bidang"></select>
+    </div>
 
-    <select id="filterStatusPekerjaan" onchange="applyDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Status Pekerjaan --</option>
-      <option value="DONE">DONE</option>
-      <option value="PROGRES">PROGRES</option>
-      <option value="PROSES PENCAIRAN HARGA">PROSES PENCAIRAN HARGA</option>
-      <option value="PENDING">PENDING</option>
-      <option value="SELESAI">SELESAI</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterBagianTrigger">Bagian</label>
+      <button id="filterBagianTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterBagianMenu" onclick="toggleDashboardFilterMenu('filterBagian')"><span>Semua Bagian</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterBagianMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Bagian" hidden></div>
+      <select id="filterBagian" multiple hidden aria-label="Bagian"></select>
+    </div>
 
-    <select id="filterStatusPencairan" onchange="applyDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Status Pencairan --</option>
-      <option value="CAIR TAGIHAN">CAIR TAGIHAN</option>
-      <option value="PROSES">PROSES</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterStatusPekerjaanTrigger">Status Pekerjaan</label>
+      <button id="filterStatusPekerjaanTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterStatusPekerjaanMenu" onclick="toggleDashboardFilterMenu('filterStatusPekerjaan')"><span>Semua Status Pekerjaan</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterStatusPekerjaanMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Status Pekerjaan" hidden></div>
+      <select id="filterStatusPekerjaan" multiple hidden aria-label="Status Pekerjaan"></select>
+    </div>
 
-    <select id="filterPeriodeThn" onchange="applyDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Periode Thn --</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterStatusPencairanTrigger">Status Pencairan</label>
+      <button id="filterStatusPencairanTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterStatusPencairanMenu" onclick="toggleDashboardFilterMenu('filterStatusPencairan')"><span>Semua Status Pencairan</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterStatusPencairanMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Status Pencairan" hidden></div>
+      <select id="filterStatusPencairan" multiple hidden aria-label="Status Pencairan"></select>
+    </div>
 
-    <select id="filterKeterangan" onchange="applyDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Keterangan --</option>
-    </select>
+    <div class="dashboard-filter-field">
+      <label for="filterKeteranganTrigger">Ket</label>
+      <button id="filterKeteranganTrigger" type="button" class="dash-select dashboard-filter-trigger" aria-expanded="false" aria-controls="filterKeteranganMenu" onclick="toggleDashboardFilterMenu('filterKeterangan')"><span>Semua Ket</span><i class="fa-solid fa-chevron-down"></i></button>
+      <div id="filterKeteranganMenu" class="dashboard-filter-menu" role="group" aria-label="Pilih Keterangan" hidden></div>
+      <select id="filterKeterangan" multiple hidden aria-label="Keterangan"></select>
+    </div>
 
     <button onclick="resetDashboardFilters()" class="dash-reset">
       <i class="fa-solid fa-rotate"></i> Reset Filter
@@ -700,191 +706,6 @@
 
 </section>
 
-
-<!-- ================= DASHBOARD YAYASAN PAGE ================= -->
-<section id="dashboardYayasan" class="page-section dashboard-screen dashboard-yayasan-screen">
-
-  <div class="dash-filter screenshot-card yayasan-filter-card">
-    <div class="dash-filter-label">
-      <i class="fa-solid fa-filter"></i>
-      <b>FILTER DATA YAYASAN:</b>
-    </div>
-
-    <select id="yayasanFilterBidang" onchange="applyYayasanDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Bidang --</option>
-    </select>
-
-    <select id="yayasanFilterBagian" onchange="applyYayasanDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Bagian --</option>
-    </select>
-
-    <select id="yayasanFilterStatusPekerjaan" onchange="applyYayasanDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Status Pekerjaan --</option>
-      <option value="DONE">DONE</option>
-      <option value="PROGRES">PROGRES</option>
-      <option value="PROSES PENCAIRAN HARGA">PROSES PENCAIRAN HARGA</option>
-      <option value="PENDING">PENDING</option>
-      <option value="SELESAI">SELESAI</option>
-    </select>
-
-    <select id="yayasanFilterStatusPencairan" onchange="applyYayasanDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Status Pencairan --</option>
-      <option value="CAIR TAGIHAN">CAIR TAGIHAN</option>
-      <option value="PROSES">PROSES</option>
-    </select>
-
-    <select id="yayasanFilterPeriode" onchange="applyYayasanDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Tahun --</option>
-    </select>
-
-    <select id="yayasanFilterKeterangan" onchange="applyYayasanDashboardFilters()" class="dash-select">
-      <option value="">-- Semua Keterangan --</option>
-    </select>
-
-    <button onclick="resetYayasanDashboardFilters()" class="dash-reset">
-      <i class="fa-solid fa-rotate"></i> Reset Filter
-    </button>
-
-    <button type="button" onclick="printDashboardReport('dashboardYayasan')" class="dashboard-print-btn" title="Cetak Dashboard Yayasan dalam A4 Landscape">
-      <i class="fa-solid fa-print"></i><span>PRINT DASHBOARD</span>
-    </button>
-  </div>
-<div class="dash-kpi-row command-kpi-row">
-    <div class="dash-kpi cyan kpi-featured">
-      <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
-      <div class="kpi-body"><span>TOTAL NOMINAL ANGGARAN</span><strong id="yayasanKpiAnggaran">Rp 0</strong></div>
-      <div class="kpi-right"><i class="fa-solid fa-wallet"></i></div>
-      <div class="kpi-yoy" id="yayasanKpiYoYAnggaran"></div>
-    </div>
-
-    <div class="dash-kpi orange kpi-featured">
-      <div class="kpi-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-      <div class="kpi-body"><span>TOTAL NOMINAL DIAJUKAN</span><strong id="yayasanKpiDiajukan">Rp 0</strong></div>
-      <div class="kpi-right"><i class="fa-solid fa-file-invoice"></i></div>
-      <div class="kpi-yoy" id="yayasanKpiYoYDiajukan"></div>
-    </div>
-
-    <div class="dash-kpi green kpi-featured">
-      <div class="kpi-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
-      <div class="kpi-body"><span>TOTAL REALISASI</span><strong id="yayasanKpiRealisasi">Rp 0</strong></div>
-      <div class="kpi-right"><i class="fa-solid fa-chart-line"></i></div>
-      <div class="kpi-yoy" id="yayasanKpiYoYRealisasi"></div>
-    </div>
-
-    <div class="dash-kpi magenta">
-      <div class="kpi-icon"><i class="fa-solid fa-piggy-bank"></i></div>
-      <div class="kpi-body"><span>TOTAL EFISIENSI (SISA ANGGARAN)</span><strong id="yayasanKpiEfisiensi">Rp 0</strong></div>
-      <div class="kpi-right"><i class="fa-solid fa-arrow-trend-down"></i></div>
-      <div class="kpi-yoy" id="yayasanKpiYoYEfisiensi"></div>
-    </div>
-
-    <div class="dash-kpi teal">
-      <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
-      <div class="kpi-body"><span>TOTAL REALISASI (%)</span><strong id="yayasanKpiPersen">0%</strong></div>
-      <div class="kpi-right"><i class="fa-solid fa-gauge-high"></i></div>
-      <div class="kpi-yoy" id="yayasanKpiYoYPersen"></div>
-    </div>
-  </div>
-
-  <div class="dash-grid-4">
-    <div class="dash-card status-modern-card command-panel panel-work">
-      <div class="dash-card-title">
-        <i class="fa-solid fa-list-check"></i><span>STATUS PEKERJAAN</span>
-        <span class="chart-total-badge" id="yayasanStatusWorkTotal">TOTAL 0</span>
-      </div>
-      <div class="dash-chart chart-pie status-work-chart"><canvas id="yayasanChartStatusPekerjaan"></canvas></div>
-      <div class="status-summary-grid" id="yayasanStatusWorkSummary"></div>
-    </div>
-
-    <div class="dash-card status-modern-card command-panel panel-payment">
-      <div class="dash-card-title">
-        <i class="fa-solid fa-money-bill-transfer"></i><span>STATUS PENCAIRAN KEUANGAN</span>
-        <span class="chart-total-badge" id="yayasanStatusPaymentTotal">TOTAL 0</span>
-      </div>
-      <div class="dash-chart chart-pie status-work-chart"><canvas id="yayasanChartStatusPencairan"></canvas></div>
-      <div class="status-summary-grid payment-summary-grid" id="yayasanStatusPaymentSummary"></div>
-    </div>
-
-    <div class="dash-card status-modern-card command-panel panel-database">
-      <div class="dash-card-title"><i class="fa-solid fa-database"></i><span>STATUS DATABASE</span></div>
-      <div class="dash-chart chart-pie database-status-chart"><canvas id="yayasanChartStatusDatabase"></canvas></div>
-      <div class="database-summary" id="yayasanDatabaseSummary"></div>
-    </div>
-
-    <div class="dash-card command-panel panel-vendor">
-      <div class="dash-card-title"><i class="fa-solid fa-user-tie"></i><span>TOP 5 VENDOR (REALISASI)</span></div>
-      <div class="dash-chart chart-vendor" style="position:relative">
-        <canvas id="yayasanChartTopVendor"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div class="dash-grid-bottom requested-bottom-row">
-    <div class="dash-card command-panel panel-bagian">
-      <div class="dash-card-title"><i class="fa-solid fa-users"></i><span>REALISASI PER BAGIAN (ANGGARAN VS REALISASI)</span></div>
-      <div class="dash-chart chart-bottom"><canvas id="yayasanChartRealisasiBagian"></canvas></div>
-    </div>
-
-    <div class="dash-card command-panel panel-bidang bidang-summary-panel">
-      <div class="bidang-summary-head">
-        <div class="dash-card-title bidang-summary-title">
-          <i class="fa-solid fa-network-wired"></i><span>RINGKASAN PER BIDANG UTAMA</span>
-        </div>
-      </div>
-      <div id="yayasanBidangSummaryList" class="bidang-summary-list">
-        <div class="bidang-summary-empty">Memuat ringkasan Yayasan...</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="dashboard-latest-trend-row dashboard-latest-trend-stack">
-    <!-- TREND YAYASAN DITAMPILKAN DI ATAS -->
-    <div class="dash-card trend-full-card">
-      <div class="dash-card-title">
-        <i class="fa-solid fa-chart-line"></i>
-        <div class="trend-title-wrap"><span>TREN BY MONTH &amp; YEAR — YAYASAN</span></div>
-        <div class="trend-chart-filter">
-          <label for="yayasanTrendYearFilter">Tahun</label>
-          <select id="yayasanTrendYearFilter" onchange="renderYayasanTrend();renderYayasanLatest();"><option value="">Semua Tahun</option></select>
-        </div>
-      </div>
-      <div class="trend-full-chart"><canvas id="yayasanChartTrend"></canvas></div>
-    </div>
-
-    <!-- TABEL PENGADAAN TERBARU DI BAWAH TREND -->
-    <div class="dash-card latest-procurement-card">
-      <div class="procurement-panel-head latest-head">
-        <div class="procurement-panel-title">
-          <span class="procurement-panel-icon"><i class="fa-solid fa-table-list"></i></span>
-          <div>
-            <strong>PENGADAAN TERBARU — YAYASAN</strong>
-            <small>Monitoring pekerjaan berstatus PROGRES dan/atau pencairan berstatus PROSES. Jika tidak ada, tampil 10 nominal anggaran terbesar.</small>
-          </div>
-        </div>
-        <button class="dash-view-all latest-view-all" onclick="showPage('data')">Lihat Semua <i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-      <div class="latest-procurement-wrap">
-        <table class="latest-procurement-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>TGL PPA</th>
-              <th>BIDANG</th>
-              <th>SUB BAGIAN</th>
-              <th>RENCANA ANGGARAN KERJA</th>
-              <th>NOMINAL ANGGARAN</th>
-              <th>REALISASI</th>
-              <th>STATUS PEKERJAAN</th>
-              <th>STATUS PENCAIRAN</th>
-            </tr>
-          </thead>
-          <tbody id="yayasanLatestProcurement"><tr><td colspan="9" class="latest-empty">Memuat data Yayasan...</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-</section>
 
 <!-- ================= DATA PROCUREMENT PAGE ================= -->
         <section id="data" class="page-section">
